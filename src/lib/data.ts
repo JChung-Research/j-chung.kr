@@ -209,23 +209,34 @@ const Talks = z.array(
 
 const Teaching = z.array(
   z.object({
-    role: str,
-    title: str,
-    code: opt(str),
-    institution: str,
+    org: str,
+    place: opt(str),
     start: ym,
     end: opt(ym),
-    note: opt(text),
+    summary: opt(text),
+    items: z.array(
+      z.object({
+        section: z.enum(['programming', 'university', 'mentoring', 'outreach']),
+        role: str,
+        title: str,
+        code: opt(str),
+        where: opt(text),
+        when: opt(z.union([z.number(), str]).transform(String)),
+        text: opt(text),
+      }),
+    ).min(1),
   }),
 );
 
 const Service = z.array(
   z.object({
+    kind: z.enum(['jury', 'review', 'chair', 'committee', 'peer-review']),
     role: str,
-    organization: str,
-    event: opt(str),
-    start: z.string().regex(/^\d{4}(-\d{2})?$/),
-    end: opt(z.string().regex(/^\d{4}(-\d{2})?$/)),
+    event: text,
+    organization: opt(str),
+    start: z.string().regex(/^\d{4}(-\d{2})?$/, 'use YYYY or YYYY-MM in quotes'),
+    end: opt(z.string().regex(/^\d{4}(-\d{2})?$/, 'use YYYY or YYYY-MM in quotes')),
+    when: opt(str),
     note: opt(text),
   }),
 );

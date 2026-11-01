@@ -55,8 +55,8 @@ fails on a root-relative link that ignores the base.
 | Research themes (homepage theme cards, /research/ cards) | `src/data/themes.yml` |
 | Recent projects (homepage cards, each with its own diagram) | `src/data/recent.yml`, `src/components/diagrams/Project*.astro` |
 | Talks (/talks/ and the theme pages) | `src/data/talks.yml`, `src/components/TalkList.astro` |
-| Teaching and mentoring (Stage 2) | `src/data/teaching.yml` |
-| Service (Stage 2) | `src/data/service.yml` |
+| Teaching and mentoring (/teaching/: one entry per CV organization, items by section; head timeline) | `src/data/teaching.yml` |
+| Service (juries shown on /teaching/; other kinds wait for a service page) | `src/data/service.yml` |
 | Redirect pages | `src/lib/redirects.ts` |
 | CV PDF and its label | `public/cv/`, `src/pages/cv.astro` (`CV_FILE`, `CV_LABEL`) |
 | Images | `public/images/` |
@@ -177,7 +177,13 @@ reCAPTCHA is off for this form (with it on, Formspree rejected every message); w
 and confirms under the button, without JS it posts to Formspree's thank-you page. Empty
 key = the page shows a short note instead of the form.
 
-**Stub pages** (Design, Teaching & Mentoring) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
+**Teaching** (`src/data/teaching.yml`): items carry `section: programming | university | mentoring | outreach`;
+programming comes first. A teaching assistant "helped teach" or was "assisting the classroom teacher", never "taught"
+or "instructor"; nothing is "instructor of record"; never "led" or "managed". Other roles keep the CV's title (e.g. the
+CV's "Workshop Instructor"). Juries go in `service.yml` (`kind: jury`); the career panel stays in
+`talks.yml` and the page links it.
+
+**Stub pages** (Design) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
 inner-page style of `src/pages/research/grid-interactive-efficient-buildings.astro` (the three theme pages, Software,
 Publications and Talks follow it). Each theme page features one tool by id (`softwareById(...)` in the page).
 

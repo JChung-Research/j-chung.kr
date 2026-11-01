@@ -1,8 +1,137 @@
 ---
-import Stub from '../layouts/Stub.astro';
+// Teaching & Mentoring: teaching.yml (the CV's Teaching & Mentoring section, one entry per organization, items by
+// section), the juries in service.yml, and the career panel from talks.yml (linked, not repeated).
+// Programming teaching comes first (owner's decision). Wording ceilings: TEALS and Code Nation are teaching assistance
+// ("assisting the classroom teacher"); Berkeley Lab is "helped teach as a teaching assistant"; never "taught",
+// "instructor", "instructor of record", "led" or "managed".
+// Every sentence here is listed with its source in
+// personal-website/research/compare-2026-11-01-stage2/source-check.md (section 12).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/site';
+import { teaching, service, talks, spanYm, formatYm, formatYmd } from '../lib/data';
+
+const description =
+  'Programming teaching assistance in high schools and summer programs, a guest lecture and project mentoring at Rensselaer, and career mentoring for college students.';
+const lede =
+  'I have been a programming teaching assistant in high school computer science and web development courses in New York City and San Francisco, and I helped teach as a teaching assistant in Berkeley Lab summer programs. At Rensselaer Polytechnic Institute I gave a guest lecture on Node-RED and mentored undergraduates in research projects. Since 2025 I mentor college students on applications and interviews for positions at tech companies.';
+
+type Org = (typeof teaching)[number];
+type Item = Org['items'][number] & { org: string };
+const itemsIn = (section: Item['section']): Item[] =>
+  teaching.flatMap((o) => o.items.filter((i) => i.section === section).map((i) => ({ ...i, org: o.org })));
+// Programming teaching: one card per organization, with its courses.
+const programming = teaching
+  .map((o) => ({ o, items: o.items.filter((i) => i.section === 'programming') }))
+  .filter((g) => g.items.length > 0);
+const university = itemsIn('university');
+const mentoring = itemsIn('mentoring');
+const outreach = itemsIn('outreach');
+const juries = service.filter((s) => s.kind === 'jury');
+// The career panel is a talk (talks.yml); linked here, listed under Talks.
+const panels = talks.filter((t) => t.kind === 'panel');
+
+// Timeline in the page head: each organization's span on the CV, oldest first. The dates are text; the bars repeat
+// them visually and are hidden from screen readers.
+const NOW = new Date();
+const m = (ym: string) => { const [y, mo] = ym.split('-').map(Number); return y * 12 + (mo - 1); };
+const nowYm = `${NOW.getFullYear()}-${String(NOW.getMonth() + 1).padStart(2, '0')}`;
+const rows = [...teaching].sort((a, b) => m(a.start) - m(b.start));
+const y0 = Math.min(...rows.map((o) => Number(o.start.slice(0, 4))));
+const y1 = NOW.getFullYear();
+const a0 = y0 * 12;
+const a1 = (y1 + 1) * 12;
+const pct = (v: number) => `${(((v - a0) / (a1 - a0)) * 100).toFixed(2)}%`;
+const bar = (o: Org) => {
+  const s = m(o.start);
+  const e = m(o.end ?? nowYm) + 1;
+  return `left:${pct(s)};width:${(((e - s) / (a1 - a0)) * 100).toFixed(2)}%`;
+};
+const years = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i);
+
+const meta = (i: Item) => [i.role, i.where, i.title === i.org ? undefined : i.org].filter(Boolean).join(', ');
+
+const sections = [
+  { id: 'programming', label: 'Programming teaching', show: programming.length > 0 },
+  { id: 'university', label: 'University courses and seminars', show: university.length > 0 },
+  { id: 'mentoring', label: 'Mentoring', show: mentoring.length > 0 },
+  { id: 'juries', label: 'Juries', show: juries.length > 0 },
+  { id: 'outreach', label: 'Outreach', show: outreach.length + panels.length > 0 },
+].filter((s) => s.show);
+const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
-<Stub
-  title="Teaching & Mentoring"
-  description="Guest lectures, teaching assistantships, workshops and mentoring."
-  crumbs={[{ label: 'Home', href: '' }, { label: 'Teaching & Mentoring' }]}
-/>
+<Base title="Teaching & Mentoring" description={description}>
+  <PageHead
+    crumbs={[{ label: 'Home', href: '' }, { label: 'Teaching & Mentoring' }]}
+    title="Teaching & Mentoring"
+    lede={lede}
+    toc={sections.map((s) => ({ id: s.id, label: s.label }))}
+  >
+    <figure class="tl" data-hero style="--hi:3">
+      <figcaption class="kick" id="tl-h">Teaching and mentoring on the CV, {y0} to {y1}</figcaption>
+      <ol aria-labelledby="tl-h">
+        {rows.map((o) => (
+          <li><span class="tl-org">{o.org}</span><span class="tl-track" aria-hidden="true"><span class="tl-bar" style={bar(o)}></span></span><span class="tl-span">{spanYm(o.start, o.end)}</span></li>
+        ))}
+      </ol>
+      <div class="tl-axis" aria-hidden="true"><span class="tl-org"></span><span class="tl-track">{years.map((y) => <span style={`left:${pct(y * 12)}`}>{y}</span>)}</span><span class="tl-span"></span></div>
+    </figure>
+  </PageHead>
+
+  <section id="programming" class="sec g12" aria-labelledby="h-programming">
+    <header data-reveal class="sec-head"><div class="hd"><span class="num">{num('programming')}</span><h2 id="h-programming">Programming <span class="nw">teaching</span></h2></div><p class="sec-intro">Programming courses I assisted in, from AP computer science in high school to Python and data science in Berkeley Lab summer programs, and a guest lecture at Rensselaer.</p></header>
+    <ul class="checks two body-r" data-reveal-group>
+      {programming.map(({ o, items }) => (
+        <li>
+          <p class="kick">{o.org} · {formatYm(o.start)} to {o.end ? formatYm(o.end) : 'present'}</p>
+          <h3 class="h3">{[...new Set(items.map((i) => i.role))].join('; ')}</h3>
+          {o.summary && <p class="d">{o.summary}</p>}
+          <ul class="tcourses">
+            {items.map((i) => (
+              <li><b>{i.title}</b>{i.code && <> ({i.code})</>}{i.where && <span class="w">{i.where}</span>}{i.when && <span class="when">{i.when}</span>}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {[
+    { id: 'university', h: <>University courses <span class="nw">and seminars</span></>, items: university },
+    { id: 'mentoring', h: <>Mentoring</>, items: mentoring },
+  ].map((s) => s.items.length > 0 && (
+    <section id={s.id} class="sec g12" aria-labelledby={`h-${s.id}`}>
+      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num(s.id)}</span><h2 id={`h-${s.id}`}>{s.h}</h2></div></header>
+      <ol class="tlist body-r" data-reveal-group>
+        {s.items.map((i) => (
+          <li><p class="t">{i.title}{i.code && <> ({i.code})</>}</p><p class="v">{meta(i)}</p>{i.when && <p class="when">{i.when}</p>}{i.text && <p class="d">{i.text}</p>}</li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  {juries.length > 0 && (
+    <section id="juries" class="sec g12" aria-labelledby="h-juries">
+      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('juries')}</span><h2 id="h-juries">Juries</h2></div></header>
+      <ol class="tlist body-r" data-reveal-group>
+        {juries.map((j) => (
+          <li><p class="t">{j.event}</p><p class="v">{[j.role, j.organization].filter(Boolean).join(', ')}</p><p class="when">{j.when ?? (j.end ? `${j.start} to ${j.end}` : j.start)}</p>{j.note && <p class="d">{j.note}</p>}</li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {outreach.length + panels.length > 0 && (
+    <section id="outreach" class="sec g12" aria-labelledby="h-outreach">
+      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('outreach')}</span><h2 id="h-outreach">Outreach</h2></div></header>
+      <ol class="tlist body-r" data-reveal-group>
+        {outreach.map((i) => (
+          <li><p class="t">{i.title}</p><p class="v">{meta(i)}</p>{i.when && <p class="when">{i.when}</p>}{i.text && <p class="d">{i.text}</p>}</li>
+        ))}
+        {panels.map((t) => (
+          <li><p class="t">{t.title}</p><p class="v">{[t.event, t.organizer].filter(Boolean).join(', ')}</p><p class="when">{t.date.length === 10 ? formatYmd(t.date) : formatYm(t.date)}</p><p class="related">Listed under <a href={url(`talks/#y${t.date.slice(0, 4)}`)}>Talks</a></p></li>
+        ))}
+      </ol>
+    </section>
+  )}
+</Base>

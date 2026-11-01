@@ -1,18 +1,46 @@
-# Service and leadership (committees, session chairs, juries, peer review).
-# Stage 2 fills this file and the page that renders it. Copy roles from the CV or canonical-facts.md.
-#   role          e.g. Session Chair, Committee Member, Invited Juror, Peer Reviewer
-#   organization  e.g. IBPSA-USA
-#   event         optional event or committee name, e.g. SimBuild 2026
+# Service (committees, session chairs, juries, reviews). Copy roles from the CV or canonical-facts.md.
+# The /teaching/ page shows the entries of kind "jury" (section "Juries"), in file order. Other kinds wait for a
+# service page.
+#   kind          jury | review | chair | committee | peer-review
+#   role          e.g. Invited Juror, Session Chair, Committee Member
+#   event         event, course or committee, as on the CV
+#   organization  optional, e.g. IBPSA-USA
 #   start         YYYY or YYYY-MM, in quotes
-#   end           YYYY or YYYY-MM, in quotes; empty while ongoing
+#   end           YYYY or YYYY-MM, in quotes; empty for a single event or while ongoing
+#   when          optional, the date as on the CV (e.g. "Fall 2023"); shown instead of start and end
 #   note          optional one sentence
 #
 # Example:
-# - role: Session Chair
-#   organization: IBPSA-USA
+# - kind: chair
+#   role: Session Chair
 #   event: SimBuild 2026
+#   organization: IBPSA-USA
 #   start: "2026-05"
-#   end: "2026-05"
+#   end:
+#   when:
 #   note:
 
-[]
+- kind: jury
+  role: Invited Juror
+  event: Architectural Drawing & Representation
+  organization: GSAPP, Columbia University
+  start: "2023"
+  when: Fall 2023
+  note: Served on a graduate design studio jury as invited juror.
+
+- kind: jury
+  role: Invited Juror and Proposal Reviewer
+  event: 2025 Shape the Future of Building Simulation Competition
+  organization: IBPSA-USA
+  start: "2025"
+
+- kind: jury
+  role: Invited Juror
+  event: 2025 GEM Fellow Tech Talk Competition
+  organization: Oak Ridge National Laboratory
+  start: "2025"
+
+- kind: jury
+  role: Invited Juror
+  event: Green Scholars Program Science Fair, Contra Costa County Science & Engineering Fair, and Alameda County Science & Engineering Fair
+  start: "2024"

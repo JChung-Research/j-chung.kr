@@ -1,21 +1,190 @@
-# Teaching and mentoring. Stage 2 fills this file and the /teaching/ page that renders it.
-# Wording rules (CLAUDE.md): never "instructor of record"; a teaching assistant "helped teach" or
-# was "assisting the classroom teacher", not "taught" or "co-taught". Copy roles from the CV.
-#   role         e.g. Guest Lecturer, Project Mentor, Teaching Assistant, Workshop Instructor, Mentor
-#   title        course, program or workshop name
-#   code         optional course code, e.g. ECSE-4660/6660
-#   institution  school or organization
-#   start        YYYY-MM, in quotes
-#   end          YYYY-MM, in quotes; empty while ongoing; same as start for a single event
-#   note         optional one sentence, copied or restated from the CV
+# Teaching and mentoring: the /teaching/ page. One entry per organization of the CV's TEACHING & MENTORING EXPERIENCE
+# section (CV_Jihoon Chung_20260609), newest first, each with its items. The page lists the items by section, in file
+# order; the timeline in the page head shows each organization's span.
+# Wording rules (CLAUDE.md): never "instructor of record"; a teaching assistant "helped teach" or was "assisting the
+# classroom teacher", never "taught" or "co-taught"; never "lead", "led" or "managed". Copy roles from the CV.
+#
+#   org        organization, as on the CV
+#   place      optional, as on the CV (e.g. New York)
+#   start      YYYY-MM, in quotes: the CV's dates for this organization (the timeline bar)
+#   end        YYYY-MM, in quotes; empty while ongoing ("to present")
+#   summary    optional one sentence for the organization's card in "Programming teaching"
+#   items      list of:
+#     section  programming | university | mentoring | outreach (the page section)
+#     role     the CV's role, e.g. Programming Teaching Assistant, Guest Lecturer, Project Mentor
+#     title    course, program, project or event, as on the CV
+#     code     optional course code, e.g. ECSE-4660/ECSE-6660
+#     where    optional school, host or sponsor, as on the CV
+#     when     optional, terms or dates as on the CV, written out (e.g. "Fall 2023, Fall 2024 and Spring 2025");
+#              leave empty when the organization's dates say it
+#     text     optional one sentence, restated from the CV within its wording
 #
 # Example:
-# - role: Guest Lecturer
-#   title: Internetworking of Things
-#   code: ECSE-4660/6660
-#   institution: Rensselaer Polytechnic Institute
-#   start: "2024-02"
-#   end: "2024-02"
-#   note:
+# - org: Rensselaer Polytechnic Institute
+#   place: New York
+#   start: "2021-08"
+#   end: "2025-02"
+#   items:
+#     - section: programming
+#       role: Guest Lecturer
+#       title: Node-RED 101 for your own Smart IoT-based System
+#       code: ECSE-4660/ECSE-6660
+#       where: Internetworking of Things
+#       when: February 23, 2024
+#
+# Juries are in service.yml. The Berkeley Lab application review (listed twice on the CV) is one outreach item here.
+# The career panel is a talk (talks.yml) and is linked, not repeated, here.
 
-[]
+- org: CodePath
+  place: USA
+  start: "2025-07"
+  end:
+  items:
+    - section: mentoring
+      role: Mentor
+      title: CodePath Mentorship & Resume Review Weeks
+      when: "2025"
+      text: Advised U.S. college students on application strategies and interview preparation for positions at tech companies.
+
+- org: Mentors in Tech
+  place: USA
+  start: "2025-07"
+  end:
+  items:
+    - section: mentoring
+      role: Mentor
+      title: Mentors in Tech
+      when: July 2025 to present
+      text: Advising U.S. college students on application strategies and interview preparation for software engineering positions at tech companies.
+
+- org: Microsoft TEALS
+  place: New York
+  start: "2023-08"
+  end: "2025-05"
+  summary: Assisting the classroom teacher in AP Computer Science Principles and AP Computer Science A.
+  items:
+    - section: programming
+      role: Programming Teaching Assistant
+      title: AP Computer Science Principles
+      where: Franklin D. Roosevelt High School, NYC
+      when: Fall 2023, Fall 2024 and Spring 2025
+    - section: programming
+      role: Programming Teaching Assistant
+      title: AP Computer Science A
+      where: El Camino High School, San Francisco, CA
+      when: Spring 2024
+
+- org: Lawrence Berkeley National Laboratory
+  place: California
+  start: "2024-06"
+  end: "2024-07"
+  summary: I helped teach as a teaching assistant in Berkeley Lab summer programs.
+  items:
+    - section: programming
+      role: Teaching Assistant & Project Facilitator
+      title: Intro to Python & Data Science
+      where: Experiences in Research (EinR) bootcamp 2024, a 6-week summer internship
+    - section: programming
+      role: Teaching Assistant & Project Facilitator
+      title: Intro to Python & Data Science
+      where: Berkeley Lab Director's Apprenticeship Program (BLDAP) 2024
+    - section: programming
+      role: Teaching Assistant & Project Facilitator
+      title: Robotics projects
+      where: Science Accelerating Girls' Engagement in STEM (SAGE) summer camp 2024
+    # The CV lists this activity twice: Volunteer Experience (Application Review Board / Mentor / STEM Activity
+    # Supporter, January to August 2024) and Academic Service (Application Reviewer for the four programs below).
+    # Shown once, here.
+    - section: outreach
+      role: Application Review Board, Mentor and STEM Activity Supporter (volunteer)
+      title: Berkeley Lab student programs
+      when: January to August 2024
+      text: Application reviewer for Science en Accion, SAGE, Quantum, Computing, Mathematics & Physics (QCaMP) and BLDAP, 2024.
+
+- org: Code Nation
+  place: New York
+  start: "2022-08"
+  end: "2024-06"
+  summary: Programming teaching assistant in Code Nation's web development courses at New York City high schools.
+  items:
+    - section: programming
+      role: Programming Teaching Assistant
+      title: Intro to Web Development
+      where: Collegiate Institute for Math & Science, NYC
+      when: Spring 2024
+    - section: programming
+      role: Programming Teaching Assistant
+      title: Fellowship I (JavaScript/jQuery)
+      where: Achievement First East Brooklyn High School, NYC
+      when: Fall 2023
+    - section: programming
+      role: Programming Teaching Assistant
+      title: Intro to Web Development
+      where: Achievement First East Brooklyn High School, NYC
+      when: 2022 to 2023 school year
+
+- org: Rensselaer Polytechnic Institute
+  place: New York
+  start: "2021-08"
+  end: "2025-02"
+  summary: A guest lecture in the course Internetworking of Things.
+  items:
+    - section: programming
+      role: Guest Lecturer
+      title: Node-RED 101 for your own Smart IoT-based System
+      code: ECSE-4660/ECSE-6660
+      where: Internetworking of Things
+      when: February 23, 2024
+    - section: university
+      role: Project Mentor
+      title: Research Investigation
+      code: ARCH-4958
+      when: Fall 2022, Fall 2023 and Fall 2024
+      text: Project mentor for an undergraduate group in this research-oriented class.
+    - section: university
+      role: Project Mentor
+      title: Smart Dormitory Devices and Development System
+      code: ECSE-4900
+      when: Fall 2022, Spring 2023 and Fall 2023
+      text: Provided advice to undergraduates in this interdisciplinary project.
+    - section: university
+      role: Seminar Series Organizer
+      title: AI Technology in Built Ecologies
+      where: CASE Built Ecologies Graduate Seminar
+      when: Spring 2024
+      text: Organized and hosted this guest lecture series, curating four expert lecturers on AI technologies in built ecologies.
+    - section: mentoring
+      role: Project Mentor
+      title: Plant Pixel
+      where: sponsored by OBMI
+      when: Fall 2023
+      text: Advised an undergraduate developing an algorithm that evaluates plants' health with a color sensor.
+    - section: mentoring
+      role: Mentor
+      title: Smart City Hackathon 2023
+      where: organized by Tech Valley Center of Gravity
+      when: October 13 to 15, 2023
+      text: Took part as a mentor with microcontroller knowledge.
+    - section: outreach
+      role: Workshop Instructor
+      title: Build an IoT Monitoring System for Your Smart Home
+      where: Black Families Technology Awareness Day
+      when: February 2022, February 2023 and February 2025
+
+- org: Yonsei University
+  place: South Korea
+  start: "2019-03"
+  end: "2020-06"
+  items:
+    - section: university
+      role: Teaching Assistant
+      title: Engineering-Information Processing
+      when: Spring 2020
+    - section: university
+      role: Teaching Assistant
+      title: Computer Lab Manager
+      when: Spring 2019
+    - section: mentoring
+      role: Architecture-Major Mentor (volunteer)
+      title: Major Mentoring Program
+      when: March 2019 to May 2021
