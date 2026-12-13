@@ -159,9 +159,10 @@ theme in file order; the homepage shows the `home: true` entries, at most three)
   theme: grid-interactive-efficient-buildings
 ```
 
-**New CV PDF**: add `public/cv/Jihoon-Chung-CV-YYYY-MM.pdf`, update `CV_FILE` and `CV_LABEL` in
-`src/pages/cv.astro`. Keep the old file only if something links to it. The preview build leaves every PDF out (a PDF
-cannot carry a noindex tag), so the CV PDF only appears on the production site.
+**New CV PDF** (none at launch, the owner adds it later): check its dates and titles against `experience.yml`, add
+`public/cv/Jihoon-Chung-CV-YYYY-MM.pdf`, set `CV_FILE` and `CV_LABEL` in `src/pages/cv.astro`. While `CV_FILE` is
+empty the CV page shows no PDF link or note. Keep an old file only if something links to it. The preview build leaves
+every PDF out (a PDF cannot carry a noindex tag), so the CV PDF only appears on the production site.
 
 **Add a video** (`src/data/videos.yml`; it appears in the "Demo" section of its theme page, click to play):
 

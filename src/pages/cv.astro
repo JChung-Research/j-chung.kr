@@ -1,14 +1,15 @@
 ---
-// CV summary (experience, education, credentials) and the full CV as a PDF.
-// To publish a new CV: put the PDF in public/cv/, then update CV_FILE and CV_LABEL below.
-// The preview build leaves PDFs out (astro.config.mjs), so there the page shows a short note instead.
+// CV summary (experience, education, credentials) and, when CV_FILE is set, the full CV as a PDF.
+// The site launches without a PDF (owner, 2026-12-13). To add one: put it in public/cv/, then set CV_FILE and CV_LABEL,
+// for example 'cv/Jihoon-Chung-CV-2027-01.pdf' and 'CV (PDF, January 2027 version)'.
+// The preview build leaves PDFs out (astro.config.mjs), so there a set CV_FILE shows a short note instead of the link.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { url, IS_PREVIEW } from '../lib/site';
 import { profile, experience, education, spanYm, educationFieldHtml } from '../lib/data';
 
-const CV_FILE = 'cv/Jihoon-Chung-CV-2026-01.pdf';
-const CV_LABEL = 'CV (PDF, January 2026 version)';
+const CV_FILE: string = '';
+const CV_LABEL: string = '';
 const SHOW_PDF = Boolean(CV_FILE) && !IS_PREVIEW;
 const r = profile.role;
 const role = `${r.title}, ${r.group}, ${r.organization}`;
@@ -19,9 +20,8 @@ const jobs = experience.map((e) => {
 ---
 <Base title="CV" description={`CV of ${profile.name}, ${profile.suffix}: research and work experience, education and credentials${SHOW_PDF ? ', with the full CV as a PDF' : ''}.`}>
   <PageHead crumbs={[{ label: 'Home', href: '' }, { label: 'CV' }]} title="CV" lede={role}>
-    {SHOW_PDF
-      ? <a class="repo cv-dl" href={url(CV_FILE)} type="application/pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span><b>{CV_LABEL}</b><i>{CV_FILE.split('/').pop()}</i></span></a>
-      : <p class="body-f">{IS_PREVIEW ? 'The CV PDF is left out of this preview. It appears here when the site launches.' : 'The full CV as a PDF will be posted here.'}</p>}
+    {SHOW_PDF && <a class="repo cv-dl" href={url(CV_FILE)} type="application/pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span><b>{CV_LABEL}</b><i>{CV_FILE.split('/').pop()}</i></span></a>}
+    {CV_FILE && IS_PREVIEW && <p class="body-f">The CV PDF is left out of this preview.</p>}
   </PageHead>
 
   <section id="experience" class="sec g12" aria-labelledby="h-experience">
