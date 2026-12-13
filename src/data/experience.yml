@@ -3,7 +3,7 @@
 # Teaching and mentoring are in teaching.yml, not here.
 #
 #   role   job title
-#   org    employer, with the group or center first when there is one
+#   org    employer, with the group first where the owner wants it (Rensselaer is listed without the center)
 #   place  state or country, as on the CV
 #   start  YYYY-MM, in quotes
 #   end    YYYY-MM, in quotes; empty while ongoing ("to present")
@@ -19,8 +19,8 @@
   end:
   text: Contributor and developer on three DOE Building Technologies Office projects on grid-interactive efficient buildings.
 
-- role: Graduate Research at ORNL (GRO) Program Participant
-  org: Oak Ridge Institute for Science and Education (ORISE)
+- role: ORISE Graduate Researcher
+  org: Oak Ridge National Laboratory
   place: Tennessee
   start: "2025-02"
   end: "2025-05"
@@ -29,15 +29,15 @@
     commercial buildings, validated in simulation with the BOPTEST emulator.
 
 - role: Research Assistant
-  org: Center for Architecture Science and Ecology, Rensselaer Polytechnic Institute
+  org: Rensselaer Polytechnic Institute
   place: New York
   start: "2021-08"
-  end: "2025-01"
+  end: "2024-12"
   text: >-
     Ph.D. research on a cross-domain interoperability framework integrating building information modeling, building
     energy modeling, building automation systems and occupant behavior.
 
-- role: Affiliate Researcher
+- role: Visiting Ph.D. Student
   org: Lawrence Berkeley National Laboratory
   place: California
   start: "2024-01"
