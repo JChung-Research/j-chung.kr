@@ -8,9 +8,12 @@ export const DESIGN_AREAS = [
   {
     id: 'interfaces',
     label: 'Design for building technology',
-    // Ends without a period: the report link and the period follow.
-    intro: 'Interfaces and visualizations for the tools I build: web dashboards that show IoT sensor data on a BIM model in real time, and the generalizable web user interface for deploying building energy management systems',
-    report: 'tm4715',
+    // When the ORBIT web user interface gets its row (after the owner's journal paper), add back ", and the
+    // generalizable web user interface for deploying building energy management systems" with report: 'tm4715' (the
+    // intro then ends without a period: the report link and the period follow). Not before: the owner noted the
+    // report has nothing to do with the CASE dashboard.
+    intro: 'Interfaces and visualizations for the tools I build: web dashboards that show IoT sensor data on a BIM model in real time.',
+    report: undefined,
   },
   {
     id: 'computational',
