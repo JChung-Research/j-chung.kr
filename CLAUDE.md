@@ -65,6 +65,7 @@ fails on a root-relative link that ignores the base.
 | Service (juries shown on /teaching/; other kinds wait for a service page) | `src/data/service.yml` |
 | Redirect pages | `src/lib/redirects.ts` |
 | CV PDF and its label | `public/cv/`, `src/pages/cv.astro` (`CV_FILE`, `CV_LABEL`) |
+| Design page work (three areas; images in `public/images/design/`) | `src/data/design.yml`, `scripts/prepare-image.mjs` |
 | Images (size rule above) | `public/images/` |
 | Instagram posts on /design/ (written by the weekly workflow, not by hand) | `src/data/instagram.yml`, `public/images/instagram/`, `src/components/InstagramStrip.astro` |
 | Styles (copied from the approved mockups) | `src/styles/global.css` |
@@ -204,7 +205,14 @@ Meta dashboard and paste it into the `INSTAGRAM_TOKEN` secret. Without the secre
 copied is skipped; a snapshot that fails `npm run check` is not committed. `IG_API_BASE` points the script at a local
 stub API for testing.
 
-**Stub pages** (Design) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
+**Design work** (`src/data/design.yml`; /design/ shows three areas: `interfaces`, `computational`, `architecture`):
+only the owner's own work, never the drawings generated for this site. Prepare each image with
+`node scripts/prepare-image.mjs <original> <name>` (writes `public/images/design/<name>.jpg`, at most 1400 px, no
+metadata); keep the original outside the repo. One or two images per entry: two wide ones stack, two narrower ones sit
+side by side (always stacked on phones). An entry with a `software` id and no `text` uses the software description.
+Record every sentence's source in `research/compare-2026-11-01-stage2/source-check.md`.
+
+**Stub pages** use `src/layouts/Stub.astro` (none at the moment). Replace a stub with a real page in the
 inner-page style of `src/pages/research/grid-interactive-efficient-buildings.astro` (the three theme pages, Software,
 Publications and Talks follow it). Each theme page features one tool by id (`softwareById(...)` in the page).
 

@@ -1,0 +1,106 @@
+# Design page (/design/): the owner's own design work, in three areas (file order within an area). Only work the owner
+# made; never the drawings generated for this site (theme and project diagrams). Every sentence must trace to the CV,
+# canonical-facts.md, the owner's own words (old-site posts, Instagram captions, his answers) or a published paper;
+# record it in research/compare-2026-11-01-stage2/source-check.md (section 13).
+#
+#   id         short unique id; the row's anchor becomes #d-<id>
+#   area       interfaces | computational | architecture
+#   title      project or tool name
+#   sub        one short line above the title (year, setting, role), e.g. "2018 · Course studio, graduation project"
+#   text       one to three sentences; leave empty for a software entry to use its software.yml description
+#   software   optional software id (software.yml): links to its entry on /software/
+#   video      optional video id (videos.yml): links to its player
+#   paper      optional publication id (publications.yml): links to its DOI
+#   patents    true = links to the patent applications on /publications/
+#   images     one or two images inside public/, prepared with scripts/prepare-image.mjs (at most 1400 px, no
+#              metadata): { src, alt, caption }. Two wide images stack; two narrower ones sit side by side.
+
+# ---------- Design for building technology ----------
+- id: case-dashboard
+  area: interfaces
+  title: CASE dashboard
+  sub: Web dashboard · Interoperable Digital Twins
+  software: case-dashboard
+  video: case-dashboard
+  paper: icccbe2024
+  images:
+    - src: images/videos/zWMlJOSf1o0.jpg
+      alt: The CASE dashboard, from its demo video, showing sensor readings on the 3D BIM model of the CASE laboratory.
+      caption: From the demo video.
+
+- id: comfit
+  area: interfaces
+  title: Comfit
+  sub: Web platform · Human-Building Interaction
+  software: comfit
+  video: comfit-iaq
+  images:
+    - src: images/software/comfit-ui.jpg
+      alt: "The Comfit web interface: a 3D model viewer with camera and geometry controls, status with the MQTT connection and real-time readings, data controls, object types with color and opacity, and a data table of the selected object."
+      caption: The Comfit web interface, from the Comfit-Demo repository.
+
+- id: conference-room
+  area: interfaces
+  title: Web platform for a smart conference room
+  sub: Web platform · Human-Building Interaction
+  text: >-
+    A web platform that links BIM, IoT sensors and the building automation system of a conference room: it tracks the
+    occupant on the BIM model and controls the lighting.
+  video: conference-room
+  paper: i3ce2024
+  images:
+    - src: images/videos/QrzMWPwNgBs.jpg
+      alt: The conference room web platform, from its demo video.
+      caption: From the demo video.
+
+# ---------- Computational and generative design ----------
+- id: natural-ventilation
+  area: computational
+  title: Natural ventilation in generative design
+  sub: Autodesk internship · 2023
+  text: >-
+    A workflow that brings natural ventilation simulation into the generative design of residential floor plans, with
+    post-COVID occupant presence models and adaptive comfort models. It resulted in two U.S. patent applications.
+  paper: sb2024
+  patents: true
+  images:
+    - src: images/design/natural-ventilation-sample.jpg
+      alt: A sample building in three steps, its building plan, the energy analysis model developed from it, and a visualization of thermal comfort.
+      caption: Building plan, energy analysis model and thermal comfort.
+    - src: images/design/natural-ventilation-layouts.jpg
+      alt: Four building layout types drawn as floor plans on a grid.
+      caption: Building layout types 1 to 4.
+
+# ---------- Architecture ----------
+- id: haebang-ro
+  area: architecture
+  title: "Haebang-ro: Relationship between Haebang-chon and Yongsan Park"
+  sub: 2018 · Course studio, graduation project (B.Arch)
+  text: >-
+    A long road over the buildings of Haebangchon that connects Namsan Mountain and Yongsan Park while keeping the
+    existing buildings, and the renovation of four of the area's most symbolic places: Haebang Church, Shinheung
+    Market, Haebang Ogeori and the public parking lot. The project focuses on Shinheung Market, where renovation is the
+    most urgent.
+  images:
+    - src: images/design/haebang-ro-scenes.jpg
+      alt: Three renderings of the project, a market street with people under awnings, a bridge with a view toward the park, and a passage through a building.
+      caption: Scenes.
+    - src: images/design/haebang-ro-process.jpg
+      alt: Eight axonometric diagrams of the design steps, each with a short description.
+      caption: Process diagram.
+
+- id: social-distancing
+  area: architecture
+  title: How to Keep Social Connections during Social Distancing?
+  sub: 2020 · Course studio, group project (team leader)
+  text: >-
+    A redesign of several streets in Mangwon that keeps social interaction within the 6 ft distancing rule. The
+    streets were selected with spatial network analysis (betweenness centrality), an on-site survey and a street
+    typology analysis, and new street types were proposed for them.
+  images:
+    - src: images/design/social-distancing-street-types.jpg
+      alt: Proposed street types by road width, from up to 5 m to over 20 m, for two-way streets, three-way junctions and four-way junctions, in plans and sections.
+      caption: New street types by road width.
+    - src: images/design/social-distancing-pedestrian-map.jpg
+      alt: A map of the Mangwon area with numbered streets, landmarks and the streets where pedestrian counts and betweenness ranks differ.
+      caption: Analysis of outliers in pedestrian data.

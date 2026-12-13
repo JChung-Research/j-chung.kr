@@ -1,13 +1,116 @@
 ---
-import Stub from '../layouts/Stub.astro';
+// The Design page: the owner's own design work in three areas (src/data/design.yml), then his Instagram posts tagged
+// #designwork (src/data/instagram.yml, copied weekly). Inner-page template of the Grid-Interactive Efficient Buildings
+// page; rows use the approved design-row layout of mockup A (text in three columns, images in the rest).
+// Every sentence is listed with its source in
+// personal-website/research/compare-2026-11-01-stage2/source-check.md (section 13).
+import { join } from 'node:path';
+import sharp from 'sharp';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import InstagramStrip from '../components/InstagramStrip.astro';
-import { profile, instagram } from '../lib/data';
+import { url } from '../lib/site';
+import { design, instagram, publications, pubById, softwareById, videoById } from '../lib/data';
+
+const description =
+  'Design is part of how I do research: I design the interfaces and visualizations of the tools I build, and I bring computational and architectural design into building technology.';
+
+// Area intros (page text).
+const AREAS = [
+  {
+    id: 'interfaces',
+    label: 'Design for building technology',
+    intro: 'Interfaces and visualizations for the tools I build: web dashboards that show IoT sensor data on a BIM model in real time, and the generalizable web user interface for deploying building energy management systems',
+    // Ends without a period: the report link and the period follow.
+    report: 'tm4715',
+  },
+  {
+    id: 'computational',
+    label: 'Computational and generative design',
+    intro: 'Parametric modeling in Grasshopper, and a generative-design study at Autodesk that coupled design generation with natural ventilation simulation in EnergyPlus. The study resulted in two U.S. patent applications and a SimBuild 2024 paper.',
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture',
+    intro: 'Course studio work: my graduation project for the five-year B.Arch at Yonsei University, and a group project on streets during social distancing.',
+  },
+] as const;
+
+// Design tools on the CV (Skills: CAD/CAE, Design tools, Programming Languages).
+const TOOLS = ['Rhino', 'Grasshopper', 'Revit', 'Dynamo', 'Photoshop', 'Illustrator', 'InDesign', 'Processing', 'Three.js'];
+
+// Image sizes come from the files themselves, so width/height are always right.
+const PUBLIC = join(process.cwd(), 'public');
+const rows = await Promise.all(design.map(async (d) => {
+  const images = await Promise.all(d.images.map(async (im) => {
+    const m = await sharp(join(PUBLIC, im.src)).metadata();
+    return { ...im, width: m.width!, height: m.height! };
+  }));
+  // Two wide images stack; two narrower ones share a row, with column widths equal to their aspect ratios so both
+  // have the same height.
+  const ratios = images.map((im) => im.width / im.height);
+  const stack = images.length === 1 || ratios.reduce((a, b) => a + b, 0) > 3.2;
+  const cols = stack ? 'minmax(0,1fr)' : ratios.map((r) => `minmax(0,${r.toFixed(3)}fr)`).join(' ');
+  const sw = d.software ? softwareById(d.software) : undefined;
+  const video = d.video ? videoById(d.video) : undefined;
+  const paper = d.paper ? pubById(d.paper) : undefined;
+  return { ...d, images, cols, text: d.text ?? sw!.description, sw, video, paper };
+}));
+const firstPatent = publications.find((p) => p.type === 'patent' && p.id.startsWith('us'));
+
+const sections = [
+  ...AREAS.filter((a) => rows.some((r) => r.area === a.id)).map((a) => ({ id: a.id, label: a.label })),
+  ...(instagram.posts.length > 0 ? [{ id: 'instagram', label: 'From Instagram' }] : []),
+];
+const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
-<Stub
-  title="Design"
-  description="Design is part of how I do research: I design the interfaces and visualizations of the tools I build, and I bring computational and architectural design into building technology."
-  crumbs={[{ label: 'Home', href: '' }, { label: 'Design' }]}
->
-  {instagram.posts.length === 0 && <p data-reveal class="more"><a href={profile.links.instagram}>More design work on Instagram (@{profile.links.instagram_handle})</a></p>}
-  <InstagramStrip slot="after" num="01" />
-</Stub>
+<Base title="Design" description={description}>
+  <PageHead
+    crumbs={[{ label: 'Home', href: '' }, { label: 'Design' }]}
+    title="Design"
+    lede={description}
+    toc={sections}
+  >
+    <div class="note" data-hero style="--hi:3">
+      <p class="kick" id="tools-h">Design tools</p>
+      <ul class="ec-tags" aria-labelledby="tools-h">{TOOLS.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </PageHead>
+
+  {AREAS.filter((a) => rows.some((r) => r.area === a.id)).map((a) => (
+    <section id={a.id} class="sec g12" aria-labelledby={`h-${a.id}`}>
+      <header data-reveal class="sec-head"><div class="hd"><span class="num">{num(a.id)}</span><h2 id={`h-${a.id}`}>{a.label}</h2></div><p class="sec-intro">{a.intro}{'report' in a && a.report && <> (<a href={url(`publications/#p-${a.report}`)}>{pubById(a.report).short}</a>).</>}</p></header>
+      <div class="design-rows body-f">
+        {rows.filter((r) => r.area === a.id).map((r) => (
+          <article class="drow" id={`d-${r.id}`}>
+            <div class="dtext" data-reveal>
+              {r.sub && <span class="sub">{r.sub}</span>}
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+              {(r.sw || r.video || r.paper || r.patents) && (
+                <p class="related">
+                  {[
+                    r.sw && <>Software: <a href={url(`software/#sw-${r.sw.id}`)}>{r.sw.name}</a></>,
+                    r.video && <>Video: <a href={url(`research/${r.video.theme}/#video-${r.video.id}`)}>{r.video.short} ({r.video.length})</a></>,
+                    r.paper && <>Paper: <a href={`https://doi.org/${r.paper.doi}`}>{r.paper.short}</a></>,
+                    r.patents && firstPatent && <>Patents: <a href={url(`publications/#p-${firstPatent.id}`)}>U.S. applications</a></>,
+                  ].filter(Boolean).map((x, i) => <>{i > 0 && <br />}{x}</>)}
+                </p>
+              )}
+            </div>
+            <div class="dimgs" style={`grid-template-columns:${r.cols}`} data-reveal="fig">
+              {r.images.map((im) => (
+                <figure class="dfig">
+                  <img src={url(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async">
+                  {im.caption && <figcaption>{im.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <InstagramStrip num={instagram.posts.length > 0 ? num('instagram') : undefined} />
+</Base>

@@ -218,6 +218,13 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
 .ph figcaption span{background:var(--chip);padding:2px 6px;font:400 .72rem/1.35 var(--mono)}
 .ph figcaption span + span{color:var(--muted)}
 .ig{margin-top:24px;font:500 1rem var(--display)}
+/* Design page figures (real images in the design rows; column widths are set per row from the images' ratios). */
+.dfig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dfig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.dfig figcaption{font:400 .74rem/1.4 var(--mono);color:var(--muted)}
+.dtext .related{font:400 .8rem/1.7 var(--mono);color:var(--muted)}
+/* Phones: a row's images always stack (the side-by-side widths are set inline from the images' ratios). */
+@media (max-width:640px){.dimgs[style]{grid-template-columns:minmax(0,1fr)!important}}
 /* Homepage strip: column widths equal the figures' aspect ratios (16:10, 2:1, 4:3), so the tiles share one height. */
 .dstrip{display:grid;grid-template-columns:1.6fr 2fr 1.333fr;gap:24px;align-items:start}
 .dstrip li{display:flex;flex-direction:column;gap:10px;min-width:0}

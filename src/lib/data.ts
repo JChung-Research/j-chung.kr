@@ -17,6 +17,7 @@ import serviceRaw from '../data/service.yml?raw';
 import videosRaw from '../data/videos.yml?raw';
 import skillsRaw from '../data/skills.yml?raw';
 import instagramRaw from '../data/instagram.yml?raw';
+import designRaw from '../data/design.yml?raw';
 
 const ym = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'use YYYY-MM in quotes, e.g. "2026-09"');
 const ymd = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, 'use YYYY-MM-DD in quotes');
@@ -177,6 +178,24 @@ const Software = z.array(
   }),
 );
 
+// The Design page (/design/). Images are inside public/ and prepared with scripts/prepare-image.mjs.
+const Design = z.array(
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    area: z.enum(['interfaces', 'computational', 'architecture']),
+    title: str,
+    sub: opt(str),
+    text: opt(text),
+    software: opt(str),
+    video: opt(str),
+    paper: opt(str),
+    patents: z.boolean().default(false),
+    images: z.array(z.object({ src: z.string().regex(/^images\/[\w./-]+\.(jpe?g|png|webp)$/), alt: text, caption: opt(text) })).min(1).max(2),
+  }).superRefine((d, ctx) => {
+    if (!d.text && !d.software) ctx.addIssue({ code: 'custom', path: ['text'], message: 'add text (or a software id whose description is used)' });
+  }),
+);
+
 // Written by scripts/instagram-sync.mjs (weekly workflow), not by hand.
 const Instagram = z.object({
   handle: str,
@@ -289,6 +308,7 @@ export const service = load('service.yml', serviceRaw, Service);
 export const videos = load('videos.yml', videosRaw, Videos);
 export const skills = load('skills.yml', skillsRaw, Skills);
 export const instagram = load('instagram.yml', instagramRaw, Instagram);
+export const design = load('design.yml', designRaw, Design);
 export const videoById = (id: string) => videos.find((v) => v.id === id)!;
 
 export type Publication = (typeof publications)[number];
@@ -329,6 +349,13 @@ export type Theme = (typeof themes)[number];
     if (s.video && !videos.some((v) => v.id === s.video)) throw new Error(`software.yml (${s.id}): unknown video id "${s.video}"`);
   }
   if (software.filter((s) => s.home).length > 3) throw new Error('software.yml: at most three entries can have home: true');
+  const designDup = design.map((d) => d.id).filter((id, i, a) => a.indexOf(id) !== i);
+  if (designDup.length) throw new Error(`design.yml: duplicate id ${designDup.join(', ')}`);
+  for (const d of design) {
+    if (d.software && !swIds.has(d.software)) throw new Error(`design.yml (${d.id}): unknown software id "${d.software}"`);
+    if (d.video && !videos.some((v) => v.id === d.video)) throw new Error(`design.yml (${d.id}): unknown video id "${d.video}"`);
+    if (d.paper && !pubIds.has(d.paper)) throw new Error(`design.yml (${d.id}): unknown paper id "${d.paper}"`);
+  }
   for (const p of projects) {
     if (p.report_doi && !dois.has(p.report_doi)) {
       throw new Error(`projects.yml: report_doi ${p.report_doi} is not in publications.yml`);
