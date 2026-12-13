@@ -10,4 +10,60 @@
 
 handle: jchung_designwork
 checked: null
-posts: []
+posts:
+  - id: "18377354431072934"
+    permalink: https://www.instagram.com/reel/C2IS9vuri4n/
+    date: 2024-01-15
+    type: video
+    image: images/instagram/18377354431072934.jpg
+    width: 640
+    height: 360
+  - id: "17949875168741873"
+    permalink: https://www.instagram.com/p/C2F_-S5yEKg/
+    date: 2024-01-14
+    type: image
+    image: images/instagram/17949875168741873.jpg
+    width: 640
+    height: 800
+  - id: "17949048668287462"
+    permalink: https://www.instagram.com/reel/CnHCX-pDKjK/
+    date: 2023-01-07
+    type: video
+    image: images/instagram/17949048668287462.jpg
+    width: 640
+    height: 360
+  - id: "18040746553404376"
+    permalink: https://www.instagram.com/p/CnHCEiEOleu/
+    date: 2023-01-07
+    type: image
+    image: images/instagram/18040746553404376.jpg
+    width: 640
+    height: 572
+  - id: "17975127847718739"
+    permalink: https://www.instagram.com/p/CkJ2zO8MZS7/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17975127847718739.jpg
+    width: 640
+    height: 337
+  - id: "17954943896033771"
+    permalink: https://www.instagram.com/p/CkJ0uVjMPUq/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17954943896033771.jpg
+    width: 640
+    height: 637
+  - id: "18255710716142504"
+    permalink: https://www.instagram.com/p/CkJ0dKVsyGA/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/18255710716142504.jpg
+    width: 640
+    height: 635
+  - id: "17972017096876536"
+    permalink: https://www.instagram.com/p/CkJ0KETMFZy/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17972017096876536.jpg
+    width: 566
+    height: 572
