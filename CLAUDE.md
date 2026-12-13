@@ -65,6 +65,7 @@ fails on a root-relative link that ignores the base.
 | Teaching and mentoring (/teaching/: one entry per CV organization, items by section; head timeline) | `src/data/teaching.yml` |
 | Service (juries shown on /teaching/; other kinds wait for a service page) | `src/data/service.yml` |
 | Redirect pages | `src/lib/redirects.ts` |
+| Search engine ownership (do not remove) | Google: `public/google31c88182333a88b5.html`; Naver: `NAVER_VERIFICATION` in `src/layouts/Base.astro` |
 | CV PDF and its label | `public/cv/`, `src/pages/cv.astro` (`CV_FILE`, `CV_LABEL`) |
 | Design page work (three areas; images in `public/images/design/`) | `src/data/design.yml`, `scripts/prepare-image.mjs` |
 | Images (size rule above) | `public/images/` |

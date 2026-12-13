@@ -24,6 +24,8 @@ const { title, description, jsonLd, ogType = 'website', noindex = false } = Astr
 const siteName = `${profile.name}, ${profile.suffix}`;
 const HOME_TITLE = 'Jihoon Chung | Building Scientist, Developer & Designer';
 const fullTitle = title ? `${title} | ${siteName}` : HOME_TITLE;
+// Site ownership for Naver Search Advisor (homepage, production only). Google's is public/google31c88182333a88b5.html.
+const NAVER_VERIFICATION = '8ca735e4acb0e9177fafcdacd8391ba1ddb75f6f';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = absUrl(profile.headshot);
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
@@ -53,6 +55,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
   <meta name="description" content={description}>
   {(IS_PREVIEW || noindex) && <meta name="robots" content="noindex, nofollow">}
   {!IS_PREVIEW && !noindex && <link rel="canonical" href={pageUrl}>}
+  {!IS_PREVIEW && !title && <meta name="naver-site-verification" content={NAVER_VERIFICATION}>}
   <meta property="og:type" content={ogType}>
   <meta property="og:site_name" content={siteName}>
   <meta property="og:title" content={fullTitle}>

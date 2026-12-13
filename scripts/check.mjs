@@ -180,6 +180,7 @@ if (IS_PREVIEW) {
   if (existsSync(join(DIST, 'sitemap-index.xml'))) fail('preview: sitemap must not be generated');
   if (files.some((f) => /\.pdf$/i.test(f) && f.startsWith(DIST))) fail('preview: PDFs must not be in the preview build (they cannot carry noindex)');
   for (const page of htmlFiles) {
+    if (/^google[0-9a-f]+\.html$/.test(rel(page))) continue; // Google ownership file: one line of text, not a page
     if (!/<meta name="robots" content="noindex, nofollow">/.test(readFileSync(page, 'utf8'))) fail(`preview: ${rel(page)} lacks noindex, nofollow`);
   }
 } else {
