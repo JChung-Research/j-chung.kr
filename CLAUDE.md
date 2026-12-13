@@ -190,12 +190,14 @@ CV's "Workshop Instructor"). The page's last section, Service, lists the juries 
 the `section: service` items, then the career panel, which stays in `talks.yml` and is linked.
 
 **Instagram** (`.github/workflows/instagram.yml`, `scripts/instagram-sync.mjs`): every Monday the workflow renews
-the Instagram token, copies the latest 8 posts as 640 px JPEGs without metadata, and, when they changed, commits them
+the Instagram token, copies the latest 8 posts **tagged #designwork** (the owner tags a post by putting
+#designwork in its caption; captions are read only for that test) as 640 px JPEGs without metadata, and, when they changed, commits them
 and dispatches the deploy workflow (a push with the workflow's own token does not trigger deploys). The site build
 never calls Instagram: if the job fails, the last copied posts stay. Captions are not copied; a tile's alt text is the
-post's own Instagram alt text, or "Instagram post, Month YYYY". Secrets: `INSTAGRAM_TOKEN` (Meta App Dashboard,
-Instagram > API setup with Instagram login > Generate token; valid 60 days, renewed weekly) and `SECRETS_PAT`
-(fine-grained GitHub token, this repository only, "Secrets: Read and write", used only to store the renewed token).
+post's own Instagram alt text, or "Instagram post, Month YYYY". Secret: `INSTAGRAM_TOKEN`, the owner's system user token from the Meta App Dashboard
+("API setup with unified login", section 2, Generate token; starts with EAA, never expires, no renewal). A 60-day
+Instagram token (IG..., older apps) also works but then needs `SECRETS_PAT` (fine-grained GitHub token, this
+repository only, "Secrets: Read and write") so the job can store the renewed token.
 Run it by hand: Actions > Copy Instagram posts > Run workflow. If the token has expired, generate a new one in the
 Meta dashboard and paste it into the `INSTAGRAM_TOKEN` secret. Without the secret the job finishes quietly; a post that cannot be
 copied is skipped; a snapshot that fails `npm run check` is not committed. `IG_API_BASE` points the script at a local

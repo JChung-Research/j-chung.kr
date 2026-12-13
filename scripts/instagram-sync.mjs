@@ -14,8 +14,9 @@
 //           graph.instagram.com/me; renewed weekly, which needs the SECRETS_PAT secret to store the new token.
 //
 // Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT and HAS_PAT (refresh only), IG_COUNT (posts, default 8).
-// The token is never printed. Captions are not copied (the page shows images only); alt text comes from the post's
-// own Instagram alt text, when set. Images are at most 640 px wide, re-encoded without metadata (owner's rule: no
+// Only posts whose caption contains the tag #designwork are copied (the owner's choice: the account also carries
+// research news). Captions are read only for that test; they are never stored or shown. Alt text comes from the post's
+// own Instagram alt text, when set. The token is never printed. Images are at most 640 px wide, re-encoded without metadata (owner's rule: no
 // high-resolution images on the site).
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -29,6 +30,7 @@ const IMG_DIR = join(ROOT, 'public/images/instagram');
 const VERSION = 'v27.0';
 const MAX_W = 640;
 const COUNT = Number(process.env.IG_COUNT || 8);
+const TAG = /(^|[^\p{L}\p{N}_])#designwork(?![\p{L}\p{N}_])/iu;
 const token = process.env.IG_TOKEN?.trim();
 const IG_TOKEN_KIND = token?.startsWith('IG');
 // IG_API_BASE is only for local tests against a stub server.
@@ -104,12 +106,15 @@ async function fetchPosts() {
     if (!acct) die('The token has no Instagram account assigned (App Dashboard: assign the account to the system user).');
     me = { username: acct.username, mediaPath: `${VERSION}/${acct.id}/media` };
   }
-  const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text';
+  const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text,caption';
   const posts = [];
-  let page = await api(me.mediaPath, { fields, limit: String(Math.max(COUNT, 12)) });
+  let seen = 0;
+  let page = await api(me.mediaPath, { fields, limit: '50' });
   while (posts.length < COUNT) {
     for (const m of page.data ?? []) {
+      seen++;
       if (posts.length >= COUNT) break;
+      if (!TAG.test(m.caption ?? '')) continue;
       if (!m.permalink?.startsWith('https://www.instagram.com/')) continue;
       // One bad post (no image, a failed download, a file that is not an image) is skipped, not fatal.
       let data, info;
@@ -142,7 +147,9 @@ async function fetchPosts() {
     if (posts.length >= COUNT || !page.paging?.next) break;
     page = await api(page.paging.next);
   }
-  if (posts.length === 0) die('Instagram returned no usable posts; the site keeps the previous ones.');
+  // No posts at all means an API problem: keep what the site has. Posts but none tagged is a real state (the strip hides).
+  if (seen === 0) die('Instagram returned no posts; the site keeps the previous ones.');
+  if (posts.length === 0) console.log('::notice::No post is tagged #designwork yet; the Design page shows no Instagram strip.');
 
   const prev = existsSync(DATA) ? readFileSync(DATA, 'utf8') : '';
   const old = parse(prev) ?? {};
@@ -150,8 +157,8 @@ async function fetchPosts() {
   const next = { handle: me.username, checked: old.checked ?? null, posts };
   writeFileSync(DATA, `${header}\n\n${stringify(next, { lineWidth: 0 })}`);
   const keep = new Set(posts.map((p) => `${p.id}.jpg`));
-  for (const f of readdirSync(IMG_DIR)) if (!keep.has(f)) rmSync(join(IMG_DIR, f));
-  console.log(`Copied ${posts.length} posts from @${me.username}.`);
+  if (existsSync(IMG_DIR)) for (const f of readdirSync(IMG_DIR)) if (!keep.has(f)) rmSync(join(IMG_DIR, f));
+  console.log(`Copied ${posts.length} posts tagged #designwork from @${me.username} (${seen} posts checked).`);
 }
 
 const mode = process.argv[2];
