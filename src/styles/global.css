@@ -222,6 +222,9 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
 .dfig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .dfig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
 .dfig figcaption{font:400 .74rem/1.4 var(--mono);color:var(--muted)}
+.dfig .dopen{display:block;cursor:zoom-in}
+.dfig .dopen:hover img{opacity:.9}
+.dfig .dopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .dtext .related{font:400 .8rem/1.7 var(--mono);color:var(--muted)}
 /* A line of one or two images (column widths set inline from the images' ratios); a narrow image alone is capped. */
 .dline{display:grid;gap:24px;align-items:start}

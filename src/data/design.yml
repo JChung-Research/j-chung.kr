@@ -12,7 +12,7 @@
 #   video      optional video id (videos.yml): links to its player
 #   paper      optional publication id (publications.yml): links to its DOI
 #   patents    true = links to the patent applications on /publications/
-#   images     one to four images inside public/, prepared with scripts/prepare-image.mjs (at most 1400 px, no
+#   images     one to six images inside public/, prepared with scripts/prepare-image.mjs (at most 1400 px, no
 #              metadata): { src, alt, caption }. A wide image (at least 1.6 times as wide as tall) takes a full line;
 #              narrower images pair up side by side, in file order. On phones every image takes a full line.
 #              The homepage Design strip shows the first image of the first entry in each area.
@@ -40,20 +40,15 @@
     - src: images/design/comfit-2.jpg
       alt: "The Comfit 2.0 web page: the title Optimize Thermal Comfort in your Room with Comfit, a 3D view of the BIM model with sensor readings, status and controls panels, and tables of object types and data."
       caption: Comfit 2.0, May 2022.
-
-- id: conference-room
-  area: interfaces
-  title: Web platform for a smart conference room
-  sub: Web platform · Human-Building Interaction
-  text: >-
-    A web platform that links BIM, IoT sensors and the building automation system of a conference room: it tracks the
-    occupant on the BIM model and controls the lighting.
-  video: conference-room
-  paper: i3ce2024
-  images:
-    - src: images/videos/QrzMWPwNgBs.jpg
-      alt: The conference room web platform, from its demo video.
-      caption: From the demo video.
+    - src: images/design/comfit-monitoring.jpg
+      alt: "Comfit, December 2021: the data monitoring and analysis view, with gauges and line charts of sensor readings."
+      caption: "Comfit, December 2021: data monitoring and data analysis."
+    - src: images/design/comfit-3d-modeling.jpg
+      alt: "Comfit, December 2021: controls for furniture, sensor, HVAC and basic elements beside a perspective view and a plan view of a room with desks."
+      caption: "Comfit, December 2021: 3D modeling of the user's space."
+    - src: images/design/comfit-plan-view.jpg
+      alt: "Comfit, December 2021: sensor data shown as colored cells on the plan view of the room."
+      caption: "Comfit, December 2021: sensor data on the plan view."
 
 # ---------- Computational and generative design ----------
 - id: natural-ventilation
@@ -62,13 +57,20 @@
   sub: Autodesk internship · 2023
   text: >-
     A workflow that brings natural ventilation simulation into the generative design of residential floor plans, with
-    post-COVID occupant presence models and adaptive comfort models. It resulted in two U.S. patent applications.
+    post-COVID occupant presence models and adaptive comfort models. It generates a diverse set of floor plans with the
+    Wave Function Collapse algorithm. It resulted in two U.S. patent applications.
   paper: sb2024
   patents: true
   images:
     - src: images/design/natural-ventilation-sample.jpg
       alt: A sample building in three steps, its building plan, the energy analysis model developed from it, and a visualization of thermal comfort.
       caption: Building plan, energy analysis model and thermal comfort.
+    - src: images/design/natural-ventilation-workflow.jpg
+      alt: "Workflow in five steps: setting up parameters (building use, climate zone, size of building), building generation (WFC strategy: layout, orientation), simulation in EnergyPlus (occupancy model, comfort model), result (energy use, comfort hours) and data analysis."
+      caption: Workflow.
+    - src: images/design/natural-ventilation-data-generation.jpg
+      alt: Data generation in four panels, from small layout pieces to a field of generated building layouts and the floor plans taken from it.
+      caption: Data generation.
     - src: images/design/natural-ventilation-layouts.jpg
       alt: Four building layout types drawn as floor plans on a grid.
       caption: Building layout types 1 to 4.
@@ -106,9 +108,18 @@
     streets were selected with spatial network analysis (betweenness centrality), an on-site survey and a street
     typology analysis, and new street types were proposed for them.
   images:
-    - src: images/design/social-distancing-street-types.jpg
-      alt: Proposed street types by road width, from up to 5 m to over 20 m, for two-way streets, three-way junctions and four-way junctions, in plans and sections.
-      caption: New street types by road width.
+    - src: images/design/social-distancing-site.jpg
+      alt: Overview map of the Mangwon area with the site, nearby stations, schools, parks and the market, and three street photos.
+      caption: Site overview.
+    - src: images/design/social-distancing-betweenness.jpg
+      alt: Definition of betweenness with a map of betweenness values, the on-site survey method, and centrality analysis maps (betweenness, closeness, straightness) from residences, subway stations, retail stores, bus stops and the Han River park.
+      caption: Betweenness, centrality analysis and the on-site survey method.
+    - src: images/design/social-distancing-street-analysis.jpg
+      alt: Street analysis in Mangwon, ten surveyed streets, each with a photo, a plan location and its type, road width, pedestrian passage, first-floor program, number of floors and betweenness value.
+      caption: Street analysis.
     - src: images/design/social-distancing-pedestrian-map.jpg
       alt: A map of the Mangwon area with numbered streets, landmarks and the streets where pedestrian counts and betweenness ranks differ.
       caption: Analysis of outliers in pedestrian data.
+    - src: images/design/social-distancing-street-types.jpg
+      alt: Proposed street types by road width, from up to 5 m to over 20 m, for two-way streets, three-way junctions and four-way junctions, in plans and sections.
+      caption: New street types by road width.

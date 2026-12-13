@@ -92,7 +92,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
                 <div class:list={['dline', { narrow: line.narrow }]} style={`grid-template-columns:${line.cols}`}>
                   {line.images.map((im) => (
                     <figure class="dfig">
-                      <img src={url(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async">
+                      <a class="dopen" href={url(im.src)}><span class="vh">Open the image. </span><img src={url(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async"></a>
                       {im.caption && <figcaption>{im.caption}</figcaption>}
                     </figure>
                   ))}
