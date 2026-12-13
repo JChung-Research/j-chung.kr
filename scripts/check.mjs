@@ -7,7 +7,7 @@
 //      no CNAME anywhere;
 //   5. the full-list pages behind the homepage highlights exist, are linked from the homepage and,
 //      in production, are in the sitemap;
-//   6. images in public/images/ follow the owner's rule of no high-resolution images: at most 1600 px on the long
+//   6. images in public/images/ follow the owner's rule of no high-resolution images: at most 1400 px on the long
 //      side (Instagram copies at most 640 px wide), with no EXIF, XMP or embedded location data.
 // Exit code 1 on any failure.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -202,8 +202,8 @@ for (const page of HOME_LIST_PAGES) {
 }
 
 // ---------- 6. image size and metadata (owner's rule: no high-resolution images) ----------
-// Exception, kept until the owner decides: the full-size system architecture figure from the SimBuild paper, linked
-// as "Open the figure at full size" on the GEB page.
+// One exception, the owner's decision (2026-12-13): the full-size system architecture figure from the SimBuild paper
+// (already public at full size in the paper), linked as "Open the figure at full size" on the GEB page.
 const IMG_EXCEPTIONS = new Set(['images/fig1-bem-architecture.png']);
 const IMG_DIR = join(ROOT, 'public', 'images');
 let imageCount = 0;
@@ -213,7 +213,7 @@ for (const f of existsSync(IMG_DIR) ? walk(IMG_DIR).filter((f) => /\.(jpe?g|png|
   imageCount++;
   const long = Math.max(m.width ?? 0, m.height ?? 0);
   if (relPath.startsWith('images/instagram/') && (m.width ?? 0) > 640) fail(`${relPath}: Instagram copies must be at most 640 px wide (${m.width} px)`);
-  if (long > 1600 && !IMG_EXCEPTIONS.has(relPath)) fail(`${relPath}: ${m.width}x${m.height} px; images must be at most 1600 px on the long side (no high-resolution images)`);
+  if (long > 1400 && !IMG_EXCEPTIONS.has(relPath)) fail(`${relPath}: ${m.width}x${m.height} px; images must be at most 1400 px on the long side (no high-resolution images)`);
   if (m.exif || m.xmp) fail(`${relPath}: has embedded EXIF/XMP metadata; re-export it without metadata`);
 }
 

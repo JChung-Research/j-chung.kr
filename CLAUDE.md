@@ -20,7 +20,8 @@ GitHub Pages by `.github/workflows/deploy.yml`. Content lives in `src/data/*.yml
   current session (the owner may have edited on GitHub). Rebase onto them; never force-push over them.
 - Never add a `CNAME` file (the custom domain is attached at cutover, in the Pages settings).
 - **No high-resolution images** (the owner's rule, so that nobody can take them without permission): every image in
-  `public/images/` is at most 1600 px on the long side and carries no EXIF/XMP metadata; Instagram copies are at most
+  `public/images/` is at most 1400 px on the long side (one exception, the owner's choice: the
+  full-size SimBuild architecture figure on the GEB page) and carries no EXIF/XMP metadata; Instagram copies are at most
   640 px wide. Never commit originals (for example the Drive originals in `../context/`). `npm run check` enforces it.
 - The Instagram workflow commits to `main` as github-actions[bot] (`src/data/instagram.yml`,
   `public/images/instagram/`). Expect those commits when you fetch: rebase onto them before pushing.
