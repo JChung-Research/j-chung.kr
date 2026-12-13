@@ -197,7 +197,9 @@ post's own Instagram alt text, or "Instagram post, Month YYYY". Secrets: `INSTAG
 Instagram > API setup with Instagram login > Generate token; valid 60 days, renewed weekly) and `SECRETS_PAT`
 (fine-grained GitHub token, this repository only, "Secrets: Read and write", used only to store the renewed token).
 Run it by hand: Actions > Copy Instagram posts > Run workflow. If the token has expired, generate a new one in the
-Meta dashboard and paste it into the `INSTAGRAM_TOKEN` secret.
+Meta dashboard and paste it into the `INSTAGRAM_TOKEN` secret. Without the secret the job finishes quietly; a post that cannot be
+copied is skipped; a snapshot that fails `npm run check` is not committed. `IG_API_BASE` points the script at a local
+stub API for testing.
 
 **Stub pages** (Design) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
 inner-page style of `src/pages/research/grid-interactive-efficient-buildings.astro` (the three theme pages, Software,

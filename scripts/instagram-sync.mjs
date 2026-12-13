@@ -19,14 +19,19 @@ import sharp from 'sharp';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src/data/instagram.yml');
 const IMG_DIR = join(ROOT, 'public/images/instagram');
-const API = 'https://graph.instagram.com';
+// IG_API_BASE is only for local tests against a stub server.
+const API = process.env.IG_API_BASE || 'https://graph.instagram.com';
 const VERSION = 'v27.0';
 const MAX_W = 640;
 const COUNT = Number(process.env.IG_COUNT || 8);
 const token = process.env.IG_TOKEN;
 
 const die = (msg) => { console.error(`::error::${msg}`); process.exit(1); };
-if (!token) die('IG_TOKEN is empty: add the INSTAGRAM_TOKEN repository secret.');
+if (!token) {
+  // Before the owner has added the secret: finish quietly instead of failing every week.
+  console.log('::notice::INSTAGRAM_TOKEN is not set yet; nothing to copy.');
+  process.exit(0);
+}
 // Hide the token from the workflow log even if a library error echoes a URL.
 console.log(`::add-mask::${token}`);
 
@@ -59,7 +64,7 @@ async function refresh() {
   }
 }
 
-const clean = (s) => (s ?? '').replace(/[–—]/g, ', ').replace(/\s+/g, ' ').trim().slice(0, 200);
+const clean = (s) => (s ?? '').replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+/g, ' ').trim().slice(0, 200);
 
 async function imageUrl(m) {
   if (m.media_type === 'VIDEO') return m.thumbnail_url;
@@ -81,14 +86,21 @@ async function fetchPosts() {
     for (const m of page.data ?? []) {
       if (posts.length >= COUNT) break;
       if (!m.permalink?.startsWith('https://www.instagram.com/')) continue;
-      const src = await imageUrl(m);
-      if (!src) { console.log(`Skipped ${m.permalink}: no image (for example a video with licensed audio).`); continue; }
-      const res = await fetch(src);
-      if (!res.ok) { console.log(`Skipped ${m.permalink}: image download ${res.status}.`); continue; }
-      const buf = Buffer.from(await res.arrayBuffer());
-      // rotate() applies the camera orientation; sharp drops all metadata (EXIF, location) unless asked to keep it.
-      const { data, info } = await sharp(buf).rotate().resize({ width: MAX_W, withoutEnlargement: true })
-        .jpeg({ quality: 78, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+      // One bad post (no image, a failed download, a file that is not an image) is skipped, not fatal.
+      let data, info;
+      try {
+        const src = await imageUrl(m);
+        if (!src) throw new Error('no image (for example a video with licensed audio)');
+        const res = await fetch(src);
+        if (!res.ok) throw new Error(`image download ${res.status}`);
+        const buf = Buffer.from(await res.arrayBuffer());
+        // rotate() applies the camera orientation; sharp drops all metadata (EXIF, location) unless asked to keep it.
+        ({ data, info } = await sharp(buf).rotate().resize({ width: MAX_W, withoutEnlargement: true })
+          .jpeg({ quality: 78, mozjpeg: true }).toBuffer({ resolveWithObject: true }));
+      } catch (err) {
+        console.log(`::warning::Skipped ${m.permalink}: ${err.message}`);
+        continue;
+      }
       mkdirSync(IMG_DIR, { recursive: true });
       writeFileSync(join(IMG_DIR, `${m.id}.jpg`), data);
       posts.push({

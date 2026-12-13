@@ -61,6 +61,12 @@ jobs:
           if [ -s "$TOKEN_FILE" ]; then export IG_TOKEN="$(cat "$TOKEN_FILE")"; fi
           node scripts/instagram-sync.mjs fetch
 
+      - name: Check the site with the new posts
+        # A snapshot that breaks the build is never committed; the site keeps the previous posts.
+        env:
+          SITE_MODE: ${{ vars.SITE_MODE }}
+        run: npm run check
+
       - name: Keep the schedule alive
         # GitHub pauses scheduled workflows in a repository with no activity for 60 days. When nothing else changed
         # for 45 days, record today's date so the commit below keeps the weekly job running.
