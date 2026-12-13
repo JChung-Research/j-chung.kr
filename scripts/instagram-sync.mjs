@@ -13,7 +13,7 @@
 //   IG...   Instagram user token ("API setup with Instagram login", older apps). Valid 60 days; calls go to
 //           graph.instagram.com/me; renewed weekly, which needs the SECRETS_PAT secret to store the new token.
 //
-// Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT and HAS_PAT (refresh only), IG_COUNT (posts, default 8).
+// Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT and HAS_PAT (refresh only), IG_COUNT (posts, default 16).
 // Only posts whose caption contains the tag #designwork are copied (the owner's choice: the account also carries
 // research news). Captions are read only for that test; they are never stored or shown. Alt text comes from the post's
 // own Instagram alt text, when set. The token is never printed. Images are at most 640 px wide, re-encoded without metadata (owner's rule: no
@@ -29,7 +29,7 @@ const DATA = join(ROOT, 'src/data/instagram.yml');
 const IMG_DIR = join(ROOT, 'public/images/instagram');
 const VERSION = 'v27.0';
 const MAX_W = 640;
-const COUNT = Number(process.env.IG_COUNT || 8);
+const COUNT = Number(process.env.IG_COUNT || 16);
 const TAG = /(^|[^\p{L}\p{N}_])#designwork(?![\p{L}\p{N}_])/iu;
 const token = process.env.IG_TOKEN?.trim();
 const IG_TOKEN_KIND = token?.startsWith('IG');

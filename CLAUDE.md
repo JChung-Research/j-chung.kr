@@ -191,7 +191,7 @@ CV's "Workshop Instructor"). The page's last section, Service, lists the juries 
 the `section: service` items, then the career panel, which stays in `talks.yml` and is linked.
 
 **Instagram** (`.github/workflows/instagram.yml`, `scripts/instagram-sync.mjs`): every Monday the workflow renews
-the Instagram token, copies the latest 8 posts **tagged #designwork** (the owner tags a post by putting
+the Instagram token, copies the latest 16 posts **tagged #designwork** (the owner's choice: every tagged post shows) (the owner tags a post by putting
 #designwork in its caption; captions are read only for that test) as 640 px JPEGs without metadata, and, when they changed, commits them
 and dispatches the deploy workflow (a push with the workflow's own token does not trigger deploys). The site build
 never calls Instagram: if the job fails, the last copied posts stay. Captions are not copied; a tile's alt text is the

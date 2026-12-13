@@ -7,7 +7,7 @@ import { url } from '../lib/site';
 
 interface Props { num?: string }
 const { num } = Astro.props;
-const posts = instagram.posts.slice(0, 8);
+const posts = instagram.posts.slice(0, 16);
 const month = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
