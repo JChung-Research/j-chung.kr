@@ -30,26 +30,6 @@
       alt: The CASE dashboard, from its demo video, showing sensor readings on the 3D BIM model of the CASE laboratory.
       caption: From the demo video.
 
-- id: comfit
-  area: interfaces
-  title: Comfit
-  sub: Web platform · Human-Building Interaction
-  software: comfit
-  video: comfit-iaq
-  images:
-    - src: images/design/comfit-2.jpg
-      alt: "The Comfit 2.0 web page: the title Optimize Thermal Comfort in your Room with Comfit, a 3D view of the BIM model with sensor readings, status and controls panels, and tables of object types and data."
-      caption: Comfit 2.0, May 2022.
-    - src: images/design/comfit-monitoring.jpg
-      alt: "Comfit, December 2021: the data monitoring and analysis view, with gauges and line charts of sensor readings."
-      caption: "Comfit, December 2021: data monitoring and data analysis."
-    - src: images/design/comfit-3d-modeling.jpg
-      alt: "Comfit, December 2021: controls for furniture, sensor, HVAC and basic elements beside a perspective view and a plan view of a room with desks."
-      caption: "Comfit, December 2021: 3D modeling of the user's space."
-    - src: images/design/comfit-plan-view.jpg
-      alt: "Comfit, December 2021: sensor data shown as colored cells on the plan view of the room."
-      caption: "Comfit, December 2021: sensor data on the plan view."
-
 # ---------- Computational and generative design ----------
 - id: natural-ventilation
   area: computational
@@ -65,9 +45,6 @@
     - src: images/design/natural-ventilation-sample.jpg
       alt: A sample building in three steps, its building plan, the energy analysis model developed from it, and a visualization of thermal comfort.
       caption: Building plan, energy analysis model and thermal comfort.
-    - src: images/design/natural-ventilation-workflow.jpg
-      alt: "Workflow in five steps: setting up parameters (building use, climate zone, size of building), building generation (WFC strategy: layout, orientation), simulation in EnergyPlus (occupancy model, comfort model), result (energy use, comfort hours) and data analysis."
-      caption: Workflow.
     - src: images/design/natural-ventilation-data-generation.jpg
       alt: Data generation in four panels, from small layout pieces to a field of generated building layouts and the floor plans taken from it.
       caption: Data generation.
