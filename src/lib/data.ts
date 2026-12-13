@@ -16,6 +16,7 @@ import teachingRaw from '../data/teaching.yml?raw';
 import serviceRaw from '../data/service.yml?raw';
 import videosRaw from '../data/videos.yml?raw';
 import skillsRaw from '../data/skills.yml?raw';
+import instagramRaw from '../data/instagram.yml?raw';
 
 const ym = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'use YYYY-MM in quotes, e.g. "2026-09"');
 const ymd = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, 'use YYYY-MM-DD in quotes');
@@ -176,6 +177,24 @@ const Software = z.array(
   }),
 );
 
+// Written by scripts/instagram-sync.mjs (weekly workflow), not by hand.
+const Instagram = z.object({
+  handle: str,
+  checked: opt(z.string().regex(/^\d{4}-\d{2}-\d{2}$/)),
+  posts: z.array(
+    z.object({
+      id: z.string().regex(/^\d+$/),
+      permalink: z.string().url().startsWith('https://www.instagram.com/'),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      type: z.enum(['image', 'video', 'carousel_album']),
+      image: z.string().regex(/^images\/instagram\/\d+\.jpg$/),
+      width: z.number().int().positive().max(640),
+      height: z.number().int().positive(),
+      alt: opt(text),
+    }),
+  ).default([]),
+});
+
 const Skills = z.array(
   z.object({
     group: str,
@@ -269,6 +288,7 @@ export const teaching = load('teaching.yml', teachingRaw, Teaching);
 export const service = load('service.yml', serviceRaw, Service);
 export const videos = load('videos.yml', videosRaw, Videos);
 export const skills = load('skills.yml', skillsRaw, Skills);
+export const instagram = load('instagram.yml', instagramRaw, Instagram);
 export const videoById = (id: string) => videos.find((v) => v.id === id)!;
 
 export type Publication = (typeof publications)[number];

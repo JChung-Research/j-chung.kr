@@ -1,0 +1,127 @@
+// Copies the owner's latest Instagram posts into the site: small images in public/images/instagram/ and a list in
+// src/data/instagram.yml, which the Design page reads. Run by .github/workflows/instagram.yml every week; the site build
+// never calls Instagram, so if this script fails the last copied posts stay on the site.
+//
+//   node scripts/instagram-sync.mjs refresh   renews the 60-day Instagram token; writes the new token to the file named
+//                                             by IG_TOKEN_OUT (the workflow stores it back in the INSTAGRAM_TOKEN secret)
+//   node scripts/instagram-sync.mjs fetch     copies the latest posts
+//
+// Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT (refresh only), IG_COUNT (posts to keep, default 8).
+// The token is never printed. Captions are not copied (the page shows images only); alt text comes from the post's
+// own Instagram alt text, when set. Images are at most 640 px wide, re-encoded without metadata (owner's rule: no
+// high-resolution images on the site).
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse, stringify } from 'yaml';
+import sharp from 'sharp';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = join(ROOT, 'src/data/instagram.yml');
+const IMG_DIR = join(ROOT, 'public/images/instagram');
+const API = 'https://graph.instagram.com';
+const VERSION = 'v27.0';
+const MAX_W = 640;
+const COUNT = Number(process.env.IG_COUNT || 8);
+const token = process.env.IG_TOKEN;
+
+const die = (msg) => { console.error(`::error::${msg}`); process.exit(1); };
+if (!token) die('IG_TOKEN is empty: add the INSTAGRAM_TOKEN repository secret.');
+// Hide the token from the workflow log even if a library error echoes a URL.
+console.log(`::add-mask::${token}`);
+
+async function api(path, params = {}) {
+  const url = new URL(path.startsWith('http') ? path : `${API}/${path}`);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  url.searchParams.set('access_token', token);
+  const res = await fetch(url);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const e = body.error ?? {};
+    throw new Error(`Instagram API ${res.status} on ${url.pathname}: ${e.message ?? res.statusText} (code ${e.code ?? '?'})`);
+  }
+  return body;
+}
+
+async function refresh() {
+  const out = process.env.IG_TOKEN_OUT;
+  if (!out) die('IG_TOKEN_OUT is not set.');
+  try {
+    const r = await api('refresh_access_token', { grant_type: 'ig_refresh_token' });
+    if (!r.access_token) die('refresh returned no token.');
+    console.log(`::add-mask::${r.access_token}`);
+    writeFileSync(out, r.access_token, { mode: 0o600 });
+    const days = Math.round((r.expires_in ?? 0) / 86400);
+    console.log(`Token renewed; valid for ${days} days${r.access_token === token ? ' (same token string)' : ' (new token string)'}.`);
+  } catch (err) {
+    // A token younger than 24 hours cannot be renewed yet; it is still valid, so the fetch can go on.
+    console.log(`::warning::Token not renewed: ${err.message}`);
+  }
+}
+
+const clean = (s) => (s ?? '').replace(/[–—]/g, ', ').replace(/\s+/g, ' ').trim().slice(0, 200);
+
+async function imageUrl(m) {
+  if (m.media_type === 'VIDEO') return m.thumbnail_url;
+  if (m.media_url) return m.media_url;
+  if (m.media_type === 'CAROUSEL_ALBUM') {
+    const kids = await api(`${VERSION}/${m.id}/children`, { fields: 'media_type,media_url,thumbnail_url' });
+    const first = kids.data?.[0];
+    return first ? (first.media_type === 'VIDEO' ? first.thumbnail_url : first.media_url) : undefined;
+  }
+  return undefined;
+}
+
+async function fetchPosts() {
+  const me = await api(`${VERSION}/me`, { fields: 'user_id,username' });
+  const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text';
+  const posts = [];
+  let page = await api(`${VERSION}/me/media`, { fields, limit: String(Math.max(COUNT, 12)) });
+  while (posts.length < COUNT) {
+    for (const m of page.data ?? []) {
+      if (posts.length >= COUNT) break;
+      if (!m.permalink?.startsWith('https://www.instagram.com/')) continue;
+      const src = await imageUrl(m);
+      if (!src) { console.log(`Skipped ${m.permalink}: no image (for example a video with licensed audio).`); continue; }
+      const res = await fetch(src);
+      if (!res.ok) { console.log(`Skipped ${m.permalink}: image download ${res.status}.`); continue; }
+      const buf = Buffer.from(await res.arrayBuffer());
+      // rotate() applies the camera orientation; sharp drops all metadata (EXIF, location) unless asked to keep it.
+      const { data, info } = await sharp(buf).rotate().resize({ width: MAX_W, withoutEnlargement: true })
+        .jpeg({ quality: 78, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+      mkdirSync(IMG_DIR, { recursive: true });
+      writeFileSync(join(IMG_DIR, `${m.id}.jpg`), data);
+      posts.push({
+        id: String(m.id),
+        permalink: m.permalink,
+        date: m.timestamp.slice(0, 10),
+        type: m.media_type.toLowerCase(),
+        image: `images/instagram/${m.id}.jpg`,
+        width: info.width,
+        height: info.height,
+        ...(clean(m.alt_text) ? { alt: clean(m.alt_text) } : {}),
+      });
+    }
+    if (posts.length >= COUNT || !page.paging?.next) break;
+    page = await api(page.paging.next);
+  }
+  if (posts.length === 0) die('Instagram returned no usable posts; the site keeps the previous ones.');
+
+  const prev = existsSync(DATA) ? readFileSync(DATA, 'utf8') : '';
+  const old = parse(prev) ?? {};
+  const header = prev.split('\n').filter((l) => l.startsWith('#')).join('\n');
+  const next = { handle: me.username, checked: old.checked ?? null, posts };
+  writeFileSync(DATA, `${header}\n\n${stringify(next, { lineWidth: 0 })}`);
+  const keep = new Set(posts.map((p) => `${p.id}.jpg`));
+  for (const f of readdirSync(IMG_DIR)) if (!keep.has(f)) rmSync(join(IMG_DIR, f));
+  console.log(`Copied ${posts.length} posts from @${me.username}.`);
+}
+
+const mode = process.argv[2];
+try {
+  if (mode === 'refresh') await refresh();
+  else if (mode === 'fetch') await fetchPosts();
+  else die('usage: node scripts/instagram-sync.mjs refresh|fetch');
+} catch (err) {
+  die(`${err.message}. The site keeps the posts it already has.`);
+}

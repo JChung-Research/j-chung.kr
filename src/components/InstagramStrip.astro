@@ -1,0 +1,26 @@
+---
+// "From Instagram": the owner's latest posts (src/data/instagram.yml, copied every week by the Instagram workflow).
+// Images only, each linking to its post; nothing is loaded from Instagram when a visitor opens the page.
+// Renders nothing until the first sync has copied posts.
+import { instagram, profile } from '../lib/data';
+import { url } from '../lib/site';
+
+interface Props { num?: string }
+const { num } = Astro.props;
+const posts = instagram.posts.slice(0, 8);
+const month = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{posts.length > 0 && (
+  <section id="instagram" class="sec g12" aria-labelledby="h-instagram">
+    <header data-reveal class="sec-head side"><div class="hd">{num && <span class="num">{num}</span>}<h2 id="h-instagram">From Instagram</h2></div></header>
+    <div class="body-r">
+      <ul class="igrid" data-reveal-group>
+        {posts.map((p) => (
+          <li><a href={p.permalink}><img src={url(p.image)} width={p.width} height={p.height} alt={p.alt ?? `Instagram post, ${month(p.date)}`} loading="lazy" decoding="async"></a></li>
+        ))}
+      </ul>
+      <p class="more"><a href={profile.links.instagram}>More on Instagram (@{instagram.handle})</a></p>
+    </div>
+  </section>
+)}

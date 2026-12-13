@@ -1,0 +1,85 @@
+name: Copy Instagram posts
+
+# Every Monday: renew the Instagram token, copy the latest posts (scripts/instagram-sync.mjs) and, when they changed,
+# commit them and redeploy the site. Run it by hand from the Actions tab after adding the secrets.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   INSTAGRAM_TOKEN  the long-lived token from the Meta App Dashboard (Instagram > API setup with Instagram login)
+#   SECRETS_PAT      a fine-grained GitHub token for this repository only, permission "Secrets: Read and write";
+#                    used only to store the renewed Instagram token back in INSTAGRAM_TOKEN
+# Without SECRETS_PAT the token is not renewed (a renewal may change it, and an unsaved new token would be lost), so it
+# expires 60 days after it was generated.
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Renew the Instagram token
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          IG_TOKEN_OUT: ${{ runner.temp }}/ig_token
+          HAS_PAT: ${{ secrets.SECRETS_PAT != '' }}
+        run: |
+          if [ "$HAS_PAT" = "true" ]; then node scripts/instagram-sync.mjs refresh
+          else echo "::warning::SECRETS_PAT is not set; the Instagram token is not renewed."; fi
+
+      - name: Store the renewed token
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+          TOKEN_FILE: ${{ runner.temp }}/ig_token
+        run: |
+          if [ -s "$TOKEN_FILE" ]; then
+            gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY" < "$TOKEN_FILE"
+            echo "Stored the renewed token."
+          fi
+
+      - name: Copy the latest posts
+        env:
+          IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          TOKEN_FILE: ${{ runner.temp }}/ig_token
+        run: |
+          if [ -s "$TOKEN_FILE" ]; then export IG_TOKEN="$(cat "$TOKEN_FILE")"; fi
+          node scripts/instagram-sync.mjs fetch
+
+      - name: Keep the schedule alive
+        # GitHub pauses scheduled workflows in a repository with no activity for 60 days. When nothing else changed
+        # for 45 days, record today's date so the commit below keeps the weekly job running.
+        run: |
+          age=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if git diff --quiet && [ "$age" -ge 45 ]; then
+            node -e "const fs=require('fs');const p='src/data/instagram.yml';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/^checked:.*$/m,'checked: \"'+new Date().toISOString().slice(0,10)+'\"'))"
+          fi
+
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public/images/instagram
+          git add src/data/instagram.yml public/images/instagram
+          if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Instagram: copy the latest posts"
+          git push
+          # A push made with the workflow token does not start the deploy workflow; dispatch it.
+          gh workflow run deploy.yml --ref main

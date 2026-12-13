@@ -1,0 +1,12 @@
+# Instagram: the owner's latest posts, copied every week by .github/workflows/instagram.yml
+# (scripts/instagram-sync.mjs). Do not edit by hand; the next sync overwrites it. The Design page shows them as a
+# strip of images, each linking to its post; captions are not shown.
+#   handle    Instagram username
+#   checked   date of the last keep-alive commit (the job commits at least every 45 days so GitHub keeps the weekly
+#             schedule running)
+#   posts     newest first: id, permalink, date (YYYY-MM-DD), type (image | video | carousel_album), image (inside
+#             public/, at most 640 px wide), width, height, and alt (the post's own Instagram alt text, when set)
+
+handle: jchung_designwork
+checked:
+posts: []

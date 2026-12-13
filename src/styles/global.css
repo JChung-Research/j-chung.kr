@@ -300,9 +300,9 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
      snap, no script). Each card is 88% of the width, so the next one peeks in, and drawings stay near full size
      (a drawing beside the text would be about 200px wide, with labels near 6px). Each section keeps the height
      of one card. Only the rows scroll sideways, never the page; links inside stay reachable by keyboard. */
-  .tcards ul,.rprojects,.dstrip{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
-  :is(.tcards ul,.rprojects,.dstrip)::-webkit-scrollbar{display:none}
-  .tcard,.rp,.dstrip li{scroll-snap-align:start}
+  .tcards ul,.rprojects,.dstrip,.igrid{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  :is(.tcards ul,.rprojects,.dstrip,.igrid)::-webkit-scrollbar{display:none}
+  .tcard,.rp,.dstrip li,.igrid li{scroll-snap-align:start}
   .tcards ul{display:flex;gap:14px}
   .tcard{flex:0 0 88%;grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .tc-fig{grid-row:auto;margin-bottom:8px;padding:8px 4px 4px}
@@ -652,6 +652,14 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
 .tcourses b{font:540 1rem/1.3 var(--display)}
 .tcourses .w{color:var(--muted)}
 .tcourses .when,.tlist .when{font:400 .76rem/1.5 var(--mono);color:var(--muted)}
+/* "From Instagram" (Design page): square tiles, four across; a swipe row on phones (below). */
+.igrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.igrid a{display:block;border:1px solid var(--rule)}
+.igrid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:opacity .2s}
+.igrid a:hover img{opacity:.82}
+.igrid a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.igrid{display:flex;gap:8px}.igrid li{flex:0 0 44%}}
+
 /* Rows for university courses, mentoring and service. */
 .tlist li{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .tlist li:first-child{padding-top:0}

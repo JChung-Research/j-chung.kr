@@ -19,6 +19,11 @@ GitHub Pages by `.github/workflows/deploy.yml`. Content lives in `src/data/*.yml
 - Before every push: run `git fetch && git log HEAD..origin/main` and inspect any commits not made in the
   current session (the owner may have edited on GitHub). Rebase onto them; never force-push over them.
 - Never add a `CNAME` file (the custom domain is attached at cutover, in the Pages settings).
+- **No high-resolution images** (the owner's rule, so that nobody can take them without permission): every image in
+  `public/images/` is at most 1600 px on the long side and carries no EXIF/XMP metadata; Instagram copies are at most
+  640 px wide. Never commit originals (for example the Drive originals in `../context/`). `npm run check` enforces it.
+- The Instagram workflow commits to `main` as github-actions[bot] (`src/data/instagram.yml`,
+  `public/images/instagram/`). Expect those commits when you fetch: rebase onto them before pushing.
 
 ## Commands
 
@@ -59,7 +64,8 @@ fails on a root-relative link that ignores the base.
 | Service (juries shown on /teaching/; other kinds wait for a service page) | `src/data/service.yml` |
 | Redirect pages | `src/lib/redirects.ts` |
 | CV PDF and its label | `public/cv/`, `src/pages/cv.astro` (`CV_FILE`, `CV_LABEL`) |
-| Images | `public/images/` |
+| Images (size rule above) | `public/images/` |
+| Instagram posts on /design/ (written by the weekly workflow, not by hand) | `src/data/instagram.yml`, `public/images/instagram/`, `src/components/InstagramStrip.astro` |
 | Styles (copied from the approved mockups) | `src/styles/global.css` |
 | Browser-tab title format | `src/layouts/Base.astro` (`fullTitle`) |
 | Light/dark switch (header button; choice kept in localStorage) | `src/components/Header.astro`, scripts in `src/layouts/Base.astro` |
@@ -182,6 +188,16 @@ programming comes first. A teaching assistant "helped teach" or was "assisting t
 or "instructor"; nothing is "instructor of record"; never "led" or "managed". Other roles keep the CV's title (e.g. the
 CV's "Workshop Instructor"). The page's last section, Service, lists the juries (`service.yml`, `kind: jury`) first, then
 the `section: service` items, then the career panel, which stays in `talks.yml` and is linked.
+
+**Instagram** (`.github/workflows/instagram.yml`, `scripts/instagram-sync.mjs`): every Monday the workflow renews
+the Instagram token, copies the latest 8 posts as 640 px JPEGs without metadata, and, when they changed, commits them
+and dispatches the deploy workflow (a push with the workflow's own token does not trigger deploys). The site build
+never calls Instagram: if the job fails, the last copied posts stay. Captions are not copied; a tile's alt text is the
+post's own Instagram alt text, or "Instagram post, Month YYYY". Secrets: `INSTAGRAM_TOKEN` (Meta App Dashboard,
+Instagram > API setup with Instagram login > Generate token; valid 60 days, renewed weekly) and `SECRETS_PAT`
+(fine-grained GitHub token, this repository only, "Secrets: Read and write", used only to store the renewed token).
+Run it by hand: Actions > Copy Instagram posts > Run workflow. If the token has expired, generate a new one in the
+Meta dashboard and paste it into the `INSTAGRAM_TOKEN` secret.
 
 **Stub pages** (Design) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
 inner-page style of `src/pages/research/grid-interactive-efficient-buildings.astro` (the three theme pages, Software,
