@@ -64,7 +64,7 @@ const jsonLd = {
         </ul>
       </div>
     </div>
-    <aside class="hero-side" aria-label="Portrait and profiles">
+    <div class="hero-side">
       <figure class="portrait" data-hero style="--hi:2"><img src={url(profile.headshot)} width={profile.headshot_width} height={profile.headshot_height} alt={profile.headshot_alt}></figure>
       <ul class="ids" data-hero style="--hi:5" aria-label="Contact and profiles">
         <li><a href={url('contact/')} aria-label="Contact" title="Contact"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a></li>
@@ -73,7 +73,7 @@ const jsonLd = {
         <li><a href={L.linkedin} aria-label="LinkedIn" title="LinkedIn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
         <li><a href={L.github} aria-label="GitHub" title={`GitHub: ${L.github_handle}`}><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a></li>
       </ul>
-    </aside>
+    </div>
     <nav class="tcards" aria-label="Research themes">
       <ul data-reveal-group>
         {themes.map((t, i) => (

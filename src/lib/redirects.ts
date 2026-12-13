@@ -12,7 +12,8 @@ export const CV_REDIRECTS = [
 
 // LEGACY_REDIRECTS: URLs of the old Jekyll site. "to" is a path on this site ('' = home).
 // The research posts used the Jekyll permalink ":title/" (file name without date and extension).
-// Paper-review posts (PR_*) are intentionally NOT redirected; they stay 404.
+// Paper-review posts (PR_*) and the old blog posts (IoT_*, GH_*, Others_*) are intentionally NOT redirected; they stay
+// 404 (owner, 2026-12-13). The 404 page says pages may have moved in the redesign.
 const HOME = { to: '', label: 'the homepage of Jihoon Chung, Ph.D.' };
 const RESEARCH = { to: 'research/', label: 'Research' };
 const IDT = { to: 'research/interoperable-digital-twins/', label: 'Interoperable Digital Twins' };
@@ -22,10 +23,10 @@ export const LEGACY_REDIRECTS = [
   { path: 'about', ...HOME },
   { path: 'blog', ...HOME },
   { path: 'designworks', to: 'design/', label: 'Design' },
-  // Earlier work -> /research/
-  { path: 'Research_Haebang-ro', ...RESEARCH },
+  // Design projects -> their rows on /design/; earlier work -> /research/
+  { path: 'Research_Haebang-ro', to: 'design/#d-haebang-ro', label: 'Haebang-ro on the Design page' },
   { path: 'Research-A_Comparative_Analysis_of_the_Classification_System_for_Three-Dimensional_Concrete_Printers', ...RESEARCH },
-  { path: 'Research_How-to-Keep-Social-Connections-during-Social-Distancing', ...RESEARCH },
+  { path: 'Research_How-to-Keep-Social-Connections-during-Social-Distancing', to: 'design/#d-social-distancing', label: 'the Social Distancing project on the Design page' },
   { path: 'Research-A_Systematic_Review_of_the_Geographic_and_Chronological_Distributions_of_3D_Concrete_Printers_from_1997_to_2020', ...RESEARCH },
   { path: 'Research_Framework-for-technical-specifications-of-3D-concrete-printers', ...RESEARCH },
   // IEQ ontology (semantic model) -> Interoperable Digital Twins

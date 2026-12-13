@@ -51,7 +51,7 @@ const sections = [
 const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 const sb = publications.find((p) => p.id === 'sb2026') as Publication;
 ---
-<Base title={theme.title} description={theme.sentence} ogType="article">
+<Base title={theme.title} description={theme.card} ogType="article">{/* the sentence is over 160 characters; search results would cut it */}
   <PageHead
     crumbs={[{ label: 'Research', href: 'research/' }, { label: `Theme ${themeNo} of ${themes.length}` }]}
     title={theme.title}

@@ -13,7 +13,7 @@ const L = profile.links;
 const key = (profile.contact_form.key ?? '').trim();
 const action = key ? `https://formspree.io/f/${key}` : '';
 ---
-<Base title="Contact" description={`Send a message to ${profile.name}, ${profile.suffix}.`}>
+<Base title="Contact" description={`Send a message to ${profile.name}, ${profile.suffix}${profile.suffix.endsWith('.') ? '' : '.'}`}>
   <PageHead crumbs={[{ label: 'Home', href: '' }, { label: 'Contact' }]} title="Contact" lede="If you have a question or would like to know more about my work, send a message here and I will reply by email." />
 
   <section id="message" class="sec g12" aria-labelledby="h-message">

@@ -13,7 +13,9 @@ import { DESIGN_AREAS as AREAS, imageSize } from '../lib/design';
 
 const description =
   'Design is part of how I do research: I design the interfaces and visualizations of the tools I build, and I bring computational and architectural design into building technology.';
-
+// Search results cut text after about 160 characters: the same sentence, shortened, with the section 01 wording.
+const metaDescription =
+  'Design is part of how I do research: interfaces and visualizations for the tools I build, and computational and architectural design in building technology.';
 
 // Design tools on the CV (Skills: CAD/CAE, Design tools, Programming Languages).
 const TOOLS = ['Rhino', 'Grasshopper', 'Revit', 'Dynamo', 'Photoshop', 'Illustrator', 'InDesign', 'Processing', 'Three.js'];
@@ -53,7 +55,7 @@ const sections = [
 ];
 const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
-<Base title="Design" description={description}>
+<Base title="Design" description={metaDescription}>
   <PageHead
     crumbs={[{ label: 'Home', href: '' }, { label: 'Design' }]}
     title="Design"
