@@ -223,13 +223,19 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
 .dfig img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
 .dfig figcaption{font:400 .74rem/1.4 var(--mono);color:var(--muted)}
 .dtext .related{font:400 .8rem/1.7 var(--mono);color:var(--muted)}
-/* Phones: a row's images always stack (the side-by-side widths are set inline from the images' ratios). */
-@media (max-width:640px){.dimgs[style]{grid-template-columns:minmax(0,1fr)!important}}
-/* Homepage strip: column widths equal the figures' aspect ratios (16:10, 2:1, 4:3), so the tiles share one height. */
+/* A line of one or two images (column widths set inline from the images' ratios); a narrow image alone is capped. */
+.dline{display:grid;gap:24px;align-items:start}
+.dline.narrow{max-width:460px}
+/* Phones: every image takes a full line. */
+@media (max-width:640px){.dline[style]{grid-template-columns:minmax(0,1fr)!important}}
+/* Homepage strip: real images from design.yml; column widths (set inline) equal their aspect ratios, so they share one height. */
 .dstrip{display:grid;grid-template-columns:1.6fr 2fr 1.333fr;gap:24px;align-items:start}
 .dstrip li{display:flex;flex-direction:column;gap:10px;min-width:0}
 .dstrip h3{font:600 1.05rem/1.2 var(--display);font-stretch:106%}
-.dstrip .ph .wf{max-height:54%;align-self:end;margin-bottom:7%}
+.dstrip .dlead{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.dstrip .dlead img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff;transition:opacity .2s}
+.dstrip .dlead:hover img{opacity:.85}
+.dstrip .dlead:hover h3{color:var(--accent)}
 
 /* Publications */
 .pubs li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}

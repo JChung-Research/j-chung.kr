@@ -4,57 +4,46 @@
 // page; rows use the approved design-row layout of mockup A (text in three columns, images in the rest).
 // Every sentence is listed with its source in
 // personal-website/research/compare-2026-11-01-stage2/source-check.md (section 13).
-import { join } from 'node:path';
-import sharp from 'sharp';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import InstagramStrip from '../components/InstagramStrip.astro';
 import { url } from '../lib/site';
 import { design, instagram, publications, pubById, softwareById, videoById } from '../lib/data';
+import { DESIGN_AREAS as AREAS, imageSize } from '../lib/design';
 
 const description =
   'Design is part of how I do research: I design the interfaces and visualizations of the tools I build, and I bring computational and architectural design into building technology.';
 
-// Area intros (page text).
-const AREAS = [
-  {
-    id: 'interfaces',
-    label: 'Design for building technology',
-    intro: 'Interfaces and visualizations for the tools I build: web dashboards that show IoT sensor data on a BIM model in real time, and the generalizable web user interface for deploying building energy management systems',
-    // Ends without a period: the report link and the period follow.
-    report: 'tm4715',
-  },
-  {
-    id: 'computational',
-    label: 'Computational and generative design',
-    intro: 'Parametric modeling in Grasshopper, and a generative-design study at Autodesk that coupled design generation with natural ventilation simulation in EnergyPlus. The study resulted in two U.S. patent applications and a SimBuild 2024 paper.',
-  },
-  {
-    id: 'architecture',
-    label: 'Architecture',
-    intro: 'Course studio work: my graduation project for the five-year B.Arch at Yonsei University, and a group project on streets during social distancing.',
-  },
-] as const;
 
 // Design tools on the CV (Skills: CAD/CAE, Design tools, Programming Languages).
 const TOOLS = ['Rhino', 'Grasshopper', 'Revit', 'Dynamo', 'Photoshop', 'Illustrator', 'InDesign', 'Processing', 'Three.js'];
 
 // Image sizes come from the files themselves, so width/height are always right.
-const PUBLIC = join(process.cwd(), 'public');
 const rows = await Promise.all(design.map(async (d) => {
-  const images = await Promise.all(d.images.map(async (im) => {
-    const m = await sharp(join(PUBLIC, im.src)).metadata();
-    return { ...im, width: m.width!, height: m.height! };
+  const images = await Promise.all(d.images.map(async (im) => ({ ...im, ...(await imageSize(im.src)) })));
+  // A wide image takes a full line; narrower ones pair up, with column widths equal to their aspect ratios so a pair
+  // shares one height. A narrow image alone is capped in width (a tall screenshot would otherwise fill the screen).
+  const lines: (typeof images)[] = [];
+  let pair: typeof images = [];
+  for (const im of images) {
+    if (im.width / im.height >= 1.6) {
+      if (pair.length) { lines.push(pair); pair = []; }
+      lines.push([im]);
+    } else {
+      pair.push(im);
+      if (pair.length === 2) { lines.push(pair); pair = []; }
+    }
+  }
+  if (pair.length) lines.push(pair);
+  const layout = lines.map((l) => ({
+    images: l,
+    narrow: l.length === 1 && l[0].width / l[0].height < 1.6,
+    cols: l.map((im) => `minmax(0,${(im.width / im.height).toFixed(3)}fr)`).join(' '),
   }));
-  // Two wide images stack; two narrower ones share a row, with column widths equal to their aspect ratios so both
-  // have the same height.
-  const ratios = images.map((im) => im.width / im.height);
-  const stack = images.length === 1 || ratios.reduce((a, b) => a + b, 0) > 3.2;
-  const cols = stack ? 'minmax(0,1fr)' : ratios.map((r) => `minmax(0,${r.toFixed(3)}fr)`).join(' ');
   const sw = d.software ? softwareById(d.software) : undefined;
   const video = d.video ? videoById(d.video) : undefined;
   const paper = d.paper ? pubById(d.paper) : undefined;
-  return { ...d, images, cols, text: d.text ?? sw!.description, sw, video, paper };
+  return { ...d, images, layout, text: d.text ?? sw!.description, sw, video, paper };
 }));
 const firstPatent = publications.find((p) => p.type === 'patent' && p.id.startsWith('us'));
 
@@ -79,7 +68,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
 
   {AREAS.filter((a) => rows.some((r) => r.area === a.id)).map((a) => (
     <section id={a.id} class="sec g12" aria-labelledby={`h-${a.id}`}>
-      <header data-reveal class="sec-head"><div class="hd"><span class="num">{num(a.id)}</span><h2 id={`h-${a.id}`}>{a.label}</h2></div><p class="sec-intro">{a.intro}{'report' in a && a.report && <> (<a href={url(`publications/#p-${a.report}`)}>{pubById(a.report).short}</a>).</>}</p></header>
+      <header data-reveal class="sec-head"><div class="hd"><span class="num">{num(a.id)}</span><h2 id={`h-${a.id}`}>{a.label}</h2></div><p class="sec-intro">{a.intro}{a.report && <> (<a href={url(`publications/#p-${a.report}`)}>{pubById(a.report).short}</a>).</>}</p></header>
       <div class="design-rows body-f">
         {rows.filter((r) => r.area === a.id).map((r) => (
           <article class="drow" id={`d-${r.id}`}>
@@ -98,12 +87,16 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
                 </p>
               )}
             </div>
-            <div class="dimgs" style={`grid-template-columns:${r.cols}`} data-reveal="fig">
-              {r.images.map((im) => (
-                <figure class="dfig">
-                  <img src={url(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async">
-                  {im.caption && <figcaption>{im.caption}</figcaption>}
-                </figure>
+            <div class="dimgs" data-reveal="fig">
+              {r.layout.map((line) => (
+                <div class:list={['dline', { narrow: line.narrow }]} style={`grid-template-columns:${line.cols}`}>
+                  {line.images.map((im) => (
+                    <figure class="dfig">
+                      <img src={url(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async">
+                      {im.caption && <figcaption>{im.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
               ))}
             </div>
           </article>

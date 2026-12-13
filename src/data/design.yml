@@ -12,8 +12,10 @@
 #   video      optional video id (videos.yml): links to its player
 #   paper      optional publication id (publications.yml): links to its DOI
 #   patents    true = links to the patent applications on /publications/
-#   images     one or two images inside public/, prepared with scripts/prepare-image.mjs (at most 1400 px, no
-#              metadata): { src, alt, caption }. Two wide images stack; two narrower ones sit side by side.
+#   images     one to four images inside public/, prepared with scripts/prepare-image.mjs (at most 1400 px, no
+#              metadata): { src, alt, caption }. A wide image (at least 1.6 times as wide as tall) takes a full line;
+#              narrower images pair up side by side, in file order. On phones every image takes a full line.
+#              The homepage Design strip shows the first image of the first entry in each area.
 
 # ---------- Design for building technology ----------
 - id: case-dashboard
@@ -35,9 +37,9 @@
   software: comfit
   video: comfit-iaq
   images:
-    - src: images/software/comfit-ui.jpg
-      alt: "The Comfit web interface: a 3D model viewer with camera and geometry controls, status with the MQTT connection and real-time readings, data controls, object types with color and opacity, and a data table of the selected object."
-      caption: The Comfit web interface, from the Comfit-Demo repository.
+    - src: images/design/comfit-2.jpg
+      alt: "The Comfit 2.0 web page: the title Optimize Thermal Comfort in your Room with Comfit, a 3D view of the BIM model with sensor readings, status and controls panels, and tables of object types and data."
+      caption: Comfit 2.0, May 2022.
 
 - id: conference-room
   area: interfaces
@@ -85,6 +87,12 @@
     - src: images/design/haebang-ro-scenes.jpg
       alt: Three renderings of the project, a market street with people under awnings, a bridge with a view toward the park, and a passage through a building.
       caption: Scenes.
+    - src: images/design/haebang-ro-master-plan.jpg
+      alt: Master plan of the long road over Haebangchon between Namsan Mountain and Yongsan Park.
+      caption: Master plan.
+    - src: images/design/haebang-ro-vertical-diagram.jpg
+      alt: Vertical building diagram, an exploded axonometric of the building's levels.
+      caption: Vertical building diagram.
     - src: images/design/haebang-ro-process.jpg
       alt: Eight axonometric diagrams of the design steps, each with a short description.
       caption: Process diagram.
@@ -92,7 +100,7 @@
 - id: social-distancing
   area: architecture
   title: How to Keep Social Connections during Social Distancing?
-  sub: 2020 · Course studio, group project (team leader)
+  sub: 2020 · Course studio (M.S.), group project, team leader
   text: >-
     A redesign of several streets in Mangwon that keeps social interaction within the 6 ft distancing rule. The
     streets were selected with spatial network analysis (betweenness centrality), an on-site survey and a street

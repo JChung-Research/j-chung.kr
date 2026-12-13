@@ -190,7 +190,7 @@ const Design = z.array(
     video: opt(str),
     paper: opt(str),
     patents: z.boolean().default(false),
-    images: z.array(z.object({ src: z.string().regex(/^images\/[\w./-]+\.(jpe?g|png|webp)$/), alt: text, caption: opt(text) })).min(1).max(2),
+    images: z.array(z.object({ src: z.string().regex(/^images\/[\w./-]+\.(jpe?g|png|webp)$/), alt: text, caption: opt(text) })).min(1).max(4),
   }).superRefine((d, ctx) => {
     if (!d.text && !d.software) ctx.addIssue({ code: 'custom', path: ['text'], message: 'add text (or a software id whose description is used)' });
   }),
