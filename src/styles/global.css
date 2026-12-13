@@ -250,6 +250,7 @@ h2{font:600 clamp(1.9rem,3vw,2.6rem)/1.02 var(--display);font-stretch:112%;lette
 .pubs .au b{color:var(--ink);font-weight:650}
 .pubs .v{font-size:.98rem}
 .pubs .v i{font-style:italic}
+.pubs .d{font-size:.98rem;color:var(--muted);max-width:44em}
 .doi{font:400 .8rem var(--mono);overflow-wrap:anywhere}
 .more{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 24px;font:500 .95rem var(--display)}
 

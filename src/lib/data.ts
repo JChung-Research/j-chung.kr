@@ -5,6 +5,7 @@ import { z } from 'astro/zod';
 
 import profileRaw from '../data/profile.yml?raw';
 import educationRaw from '../data/education.yml?raw';
+import experienceRaw from '../data/experience.yml?raw';
 import newsRaw from '../data/news.yml?raw';
 import publicationsRaw from '../data/publications.yml?raw';
 import projectsRaw from '../data/projects.yml?raw';
@@ -64,6 +65,17 @@ const Education = z.array(
     abbr: opt(z.record(z.string(), str)),
   }),
 );
+
+const Experience = z.array(
+  z.object({
+    role: str,
+    org: str,
+    place: str,
+    start: ym,
+    end: opt(ym),
+    text: opt(text),
+  }),
+).min(1);
 
 const News = z.array(
   z.object({
@@ -296,6 +308,7 @@ function load<T extends z.ZodTypeAny>(file: string, raw: string, schema: T): z.o
 
 export const profile = load('profile.yml', profileRaw, Profile);
 export const education = load('education.yml', educationRaw, Education);
+export const experience = load('experience.yml', experienceRaw, Experience);
 export const news = load('news.yml', newsRaw, News);
 export const publications = load('publications.yml', publicationsRaw, Publications);
 export const projects = load('projects.yml', projectsRaw, Projects);
@@ -316,6 +329,13 @@ export type Theme = (typeof themes)[number];
 
 // Cross-file checks: ids that other files point to must exist.
 {
+  // The ongoing job is in two files: profile.yml (header, homepage, JSON-LD) and experience.yml (CV page).
+  const now = experience.filter((e) => !e.end);
+  const r = profile.role;
+  if (now.length !== 1 || now[0].role !== r.title || now[0].org !== `${r.group}, ${r.organization}` || now[0].start !== r.since) {
+    throw new Error('experience.yml: the one entry without an end date must match "role" in profile.yml (title, "group, organization", since)');
+  }
+  for (const e of experience) if (e.end && e.end < e.start) throw new Error(`experience.yml (${e.org}): "end" is before "start"`);
   const pubIds = new Set(publications.map((p) => p.id));
   const swIds = new Set(software.map((s) => s.id));
   const dois = new Set(publications.map((p) => p.doi).filter(Boolean));

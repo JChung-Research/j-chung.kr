@@ -1,30 +1,35 @@
 ---
-// CV summary (current role, education, credentials) and the full CV as a PDF.
+// CV summary (experience, education, credentials) and the full CV as a PDF.
 // To publish a new CV: put the PDF in public/cv/, then update CV_FILE and CV_LABEL below.
 // The preview build leaves PDFs out (astro.config.mjs), so there the page shows a short note instead.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { url, IS_PREVIEW } from '../lib/site';
-import { profile, education, spanYm, educationFieldHtml } from '../lib/data';
+import { profile, experience, education, spanYm, educationFieldHtml } from '../lib/data';
 
 const CV_FILE = 'cv/Jihoon-Chung-CV-2026-01.pdf';
 const CV_LABEL = 'CV (PDF, January 2026 version)';
 const SHOW_PDF = Boolean(CV_FILE) && !IS_PREVIEW;
 const r = profile.role;
 const role = `${r.title}, ${r.group}, ${r.organization}`;
-const [since, until] = spanYm(r.since).split(' to ');
+const jobs = experience.map((e) => {
+  const [from, to] = spanYm(e.start, e.end).split(' to ');
+  return { ...e, from, to };
+});
 ---
-<Base title="CV" description={`CV of ${profile.name}, ${profile.suffix}: current role, education and credentials${SHOW_PDF ? ', with the full CV as a PDF' : ''}.`}>
+<Base title="CV" description={`CV of ${profile.name}, ${profile.suffix}: research and work experience, education and credentials${SHOW_PDF ? ', with the full CV as a PDF' : ''}.`}>
   <PageHead crumbs={[{ label: 'Home', href: '' }, { label: 'CV' }]} title="CV" lede={role}>
     {SHOW_PDF
       ? <a class="repo cv-dl" href={url(CV_FILE)} type="application/pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span><b>{CV_LABEL}</b><i>{CV_FILE.split('/').pop()}</i></span></a>
       : <p class="body-f">{IS_PREVIEW ? 'The CV PDF is left out of this preview. It appears here when the site launches.' : 'The full CV as a PDF will be posted here.'}</p>}
   </PageHead>
 
-  <section id="role" class="sec g12" aria-labelledby="h-role">
-    <header data-reveal class="sec-head side"><div class="hd"><span class="num">01</span><h2 id="h-role">Current role</h2></div></header>
+  <section id="experience" class="sec g12" aria-labelledby="h-experience">
+    <header data-reveal class="sec-head side"><div class="hd"><span class="num">01</span><h2 id="h-experience">Research &amp; Work Experience</h2></div></header>
     <ol class="pubs body-r" data-reveal-group>
-      <li><span class="yr"><span class="nw">{since}</span> <span class="nw">to {until}</span></span><div class="entry"><p class="t">{r.title}</p><p class="v">{r.group}, {r.organization}</p></div></li>
+      {jobs.map((j) => (
+        <li><span class="yr"><span class="nw">{j.from}</span> <span class="nw">to {j.to}</span></span><div class="entry"><p class="t">{j.role}</p><p class="v">{j.org}, {j.place}</p>{j.text && <p class="d">{j.text}</p>}</div></li>
+      ))}
     </ol>
   </section>
 

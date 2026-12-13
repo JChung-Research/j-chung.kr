@@ -1,0 +1,88 @@
+# Research and work experience, newest first: the first section of the CV page (/cv/).
+# Employers, titles and dates are the owner's; change them only with a newer CV or the owner's word.
+# Teaching and mentoring are in teaching.yml, not here.
+#
+#   role   job title
+#   org    employer, with the group or center first when there is one
+#   place  state or country, as on the CV
+#   start  YYYY-MM, in quotes
+#   end    YYYY-MM, in quotes; empty while ongoing ("to present")
+#   text   optional, one sentence restated from the CV (wording rules in CLAUDE.md: "contributor and developer",
+#          "patent applications")
+#
+# The ongoing entry must match "role" in profile.yml (the build checks it), so a job change needs both files.
+
+- role: Postdoctoral Research Associate
+  org: Grid-interactive Controls Group, Oak Ridge National Laboratory
+  place: Tennessee
+  start: "2025-05"
+  end:
+  text: Contributor and developer on three DOE Building Technologies Office projects on grid-interactive efficient buildings.
+
+- role: Graduate Research at ORNL (GRO) Program Participant
+  org: Oak Ridge Institute for Science and Education (ORISE)
+  place: Tennessee
+  start: "2025-02"
+  end: "2025-05"
+  text: >-
+    Developed an open-source web application prototype for building energy management in small and medium-sized
+    commercial buildings, validated in simulation with the BOPTEST emulator.
+
+- role: Research Assistant
+  org: Center for Architecture Science and Ecology, Rensselaer Polytechnic Institute
+  place: New York
+  start: "2021-08"
+  end: "2025-01"
+  text: >-
+    Ph.D. research on a cross-domain interoperability framework integrating building information modeling, building
+    energy modeling, building automation systems and occupant behavior.
+
+- role: Affiliate Researcher
+  org: Lawrence Berkeley National Laboratory
+  place: California
+  start: "2024-01"
+  end: "2024-08"
+  text: >-
+    Enhanced the occupant behavior schema obXML (v1.4) and converted the occupant behavior simulator obFMU from C++
+    to Python.
+
+- role: Intern, Sustainable Active and Passive Mechanical Systems Simulation and Optimization
+  org: Autodesk
+  place: New York
+  start: "2023-05"
+  end: "2023-08"
+  text: >-
+    Explored the integration of generative design with natural ventilation simulation, resulting in two U.S. patent
+    applications and a SimBuild 2024 paper.
+
+- role: Researcher
+  org: Saman Corporation
+  place: South Korea
+  start: "2021-02"
+  end: "2021-07"
+  text: >-
+    Designed IoT sensor-based application services using real-time data from construction sites, for a national
+    research project on smart construction.
+
+- role: Research Assistant
+  org: Building Informatics Group, Yonsei University
+  place: South Korea
+  start: "2018-02"
+  end: "2021-01"
+  text: >-
+    Proposed a technical specification framework for 3D concrete printers through a systematic literature review and a
+    Delphi study.
+
+- role: Strategic Planning Staff
+  org: ATEAM Ventures
+  place: South Korea
+  start: "2015-05"
+  end: "2015-08"
+  text: Planned marketing and sales strategies and held a 3D printer exhibition.
+
+- role: Sales Director & Co-founder
+  org: XbarX
+  place: South Korea
+  start: "2014-05"
+  end: "2015-02"
+  text: Launched a beer recommendation app and a beer distribution web platform.

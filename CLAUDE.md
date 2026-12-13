@@ -52,6 +52,7 @@ fails on a root-relative link that ignores the base.
 | --- | --- |
 | Name, role, bio, links, credentials, headshot, contact form settings | `src/data/profile.yml` |
 | Degrees | `src/data/education.yml` |
+| Research and work experience (CV page; the ongoing job must match `role` in profile.yml) | `src/data/experience.yml` |
 | News (homepage shows the newest three; /news/ lists all) | `src/data/news.yml` |
 | Publications (journal, conference, report, abstract, article, patent) | `src/data/publications.yml` |
 | Funded projects | `src/data/projects.yml` |
