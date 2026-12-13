@@ -177,11 +177,11 @@ reCAPTCHA is off for this form (with it on, Formspree rejected every message); w
 and confirms under the button, without JS it posts to Formspree's thank-you page. Empty
 key = the page shows a short note instead of the form.
 
-**Teaching** (`src/data/teaching.yml`): items carry `section: programming | university | mentoring | outreach`;
+**Teaching** (`src/data/teaching.yml`): items carry `section: programming | university | mentoring | service`;
 programming comes first. A teaching assistant "helped teach" or was "assisting the classroom teacher", never "taught"
 or "instructor"; nothing is "instructor of record"; never "led" or "managed". Other roles keep the CV's title (e.g. the
-CV's "Workshop Instructor"). Juries go in `service.yml` (`kind: jury`); the career panel stays in
-`talks.yml` and the page links it.
+CV's "Workshop Instructor"). The page's last section, Service, lists the juries (`service.yml`, `kind: jury`) first, then
+the `section: service` items, then the career panel, which stays in `talks.yml` and is linked.
 
 **Stub pages** (Design) use `src/layouts/Stub.astro`. Replace a stub with a real page in the
 inner-page style of `src/pages/research/grid-interactive-efficient-buildings.astro` (the three theme pages, Software,

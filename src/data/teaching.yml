@@ -10,14 +10,14 @@
 #   end        YYYY-MM, in quotes; empty while ongoing ("to present")
 #   summary    optional one sentence for the organization's card in "Programming teaching"
 #   items      list of:
-#     section  programming | university | mentoring | outreach (the page section)
+#     section  programming | university | mentoring | service (the page section; "service" rows follow the juries)
 #     role     the CV's role, e.g. Programming Teaching Assistant, Guest Lecturer, Project Mentor
 #     title    course, program, project or event, as on the CV
 #     code     optional course code, e.g. ECSE-4660/ECSE-6660
 #     where    optional school, host or sponsor, as on the CV
 #     when     optional, terms or dates as on the CV, written out (e.g. "Fall 2023, Fall 2024 and Spring 2025");
 #              leave empty when the organization's dates say it
-#     text     optional one sentence, restated from the CV within its wording
+#     text     optional one or two sentences, restated from the CV (or canonical-facts.md) within its wording
 #
 # Example:
 # - org: Rensselaer Polytechnic Institute
@@ -32,7 +32,7 @@
 #       where: Internetworking of Things
 #       when: February 23, 2024
 #
-# Juries are in service.yml. The Berkeley Lab application review (listed twice on the CV) is one outreach item here.
+# Juries are in service.yml. The Berkeley Lab application review (listed twice on the CV) is one service item here.
 # The career panel is a talk (talks.yml) and is linked, not repeated, here.
 
 - org: CodePath
@@ -55,7 +55,9 @@
       role: Mentor
       title: Mentors in Tech
       when: July 2025 to present
-      text: Advising U.S. college students on application strategies and interview preparation for software engineering positions at tech companies.
+      text: >-
+        Advising U.S. college students on application strategies and interview preparation for software engineering
+        positions at tech companies. One student I advised earned a Meta MLH Summer Fellowship.
 
 - org: Microsoft TEALS
   place: New York
@@ -95,7 +97,7 @@
     # The CV lists this activity twice: Volunteer Experience (Application Review Board / Mentor / STEM Activity
     # Supporter, January to August 2024) and Academic Service (Application Reviewer for the four programs below).
     # Shown once, here.
-    - section: outreach
+    - section: service
       role: Application Review Board, Mentor and STEM Activity Supporter (volunteer)
       title: Berkeley Lab student programs
       when: January to August 2024
@@ -165,7 +167,7 @@
       where: organized by Tech Valley Center of Gravity
       when: October 13 to 15, 2023
       text: Took part as a mentor with microcontroller knowledge.
-    - section: outreach
+    - section: service
       role: Workshop Instructor
       title: Build an IoT Monitoring System for Your Smart Home
       where: Black Families Technology Awareness Day

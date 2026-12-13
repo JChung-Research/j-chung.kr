@@ -1,5 +1,5 @@
 # Service (committees, session chairs, juries, reviews). Copy roles from the CV or canonical-facts.md.
-# The /teaching/ page shows the entries of kind "jury" (section "Juries"), in file order. Other kinds wait for a
+# The /teaching/ page shows the entries of kind "jury" first in its "Service" section, in file order. Other kinds wait for a
 # service page.
 #   kind          jury | review | chair | committee | peer-review
 #   role          e.g. Invited Juror, Session Chair, Committee Member

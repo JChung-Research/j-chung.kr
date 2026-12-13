@@ -1,6 +1,7 @@
 ---
 // Teaching & Mentoring: teaching.yml (the CV's Teaching & Mentoring section, one entry per organization, items by
-// section), the juries in service.yml, and the career panel from talks.yml (linked, not repeated).
+// section), the juries in service.yml, and the career panel from talks.yml (linked, not repeated). Juries, the
+// "service" items and the career panel share one Service section.
 // Programming teaching comes first (owner's decision). Wording ceilings: TEALS and Code Nation are teaching assistance
 // ("assisting the classroom teacher"); Berkeley Lab is "helped teach as a teaching assistant"; never "taught",
 // "instructor", "instructor of record", "led" or "managed".
@@ -26,7 +27,7 @@ const programming = teaching
   .filter((g) => g.items.length > 0);
 const university = itemsIn('university');
 const mentoring = itemsIn('mentoring');
-const outreach = itemsIn('outreach');
+const serviceItems = itemsIn('service');
 const juries = service.filter((s) => s.kind === 'jury');
 // The career panel is a talk (talks.yml); linked here, listed under Talks.
 const panels = talks.filter((t) => t.kind === 'panel');
@@ -55,8 +56,7 @@ const sections = [
   { id: 'programming', label: 'Programming teaching', show: programming.length > 0 },
   { id: 'university', label: 'University courses and seminars', show: university.length > 0 },
   { id: 'mentoring', label: 'Mentoring', show: mentoring.length > 0 },
-  { id: 'juries', label: 'Juries', show: juries.length > 0 },
-  { id: 'outreach', label: 'Outreach', show: outreach.length + panels.length > 0 },
+  { id: 'service', label: 'Service', show: juries.length + serviceItems.length + panels.length > 0 },
 ].filter((s) => s.show);
 const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).padStart(2, '0');
 ---
@@ -110,22 +110,14 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
     </section>
   ))}
 
-  {juries.length > 0 && (
-    <section id="juries" class="sec g12" aria-labelledby="h-juries">
-      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('juries')}</span><h2 id="h-juries">Juries</h2></div></header>
+  {juries.length + serviceItems.length + panels.length > 0 && (
+    <section id="service" class="sec g12" aria-labelledby="h-service">
+      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('service')}</span><h2 id="h-service">Service</h2></div></header>
       <ol class="tlist body-r" data-reveal-group>
         {juries.map((j) => (
           <li><p class="t">{j.event}</p><p class="v">{[j.role, j.organization].filter(Boolean).join(', ')}</p><p class="when">{j.when ?? (j.end ? `${j.start} to ${j.end}` : j.start)}</p>{j.note && <p class="d">{j.note}</p>}</li>
         ))}
-      </ol>
-    </section>
-  )}
-
-  {outreach.length + panels.length > 0 && (
-    <section id="outreach" class="sec g12" aria-labelledby="h-outreach">
-      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('outreach')}</span><h2 id="h-outreach">Outreach</h2></div></header>
-      <ol class="tlist body-r" data-reveal-group>
-        {outreach.map((i) => (
+        {serviceItems.map((i) => (
           <li><p class="t">{i.title}</p><p class="v">{meta(i)}</p>{i.when && <p class="when">{i.when}</p>}{i.text && <p class="d">{i.text}</p>}</li>
         ))}
         {panels.map((t) => (

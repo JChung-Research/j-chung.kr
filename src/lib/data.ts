@@ -216,7 +216,7 @@ const Teaching = z.array(
     summary: opt(text),
     items: z.array(
       z.object({
-        section: z.enum(['programming', 'university', 'mentoring', 'outreach']),
+        section: z.enum(['programming', 'university', 'mentoring', 'service']),
         role: str,
         title: str,
         code: opt(str),
