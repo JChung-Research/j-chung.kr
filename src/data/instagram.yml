@@ -67,3 +67,59 @@ posts:
     image: images/instagram/17972017096876536.jpg
     width: 566
     height: 572
+  - id: "18015415099454288"
+    permalink: https://www.instagram.com/p/CkJ0EcBMErX/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/18015415099454288.jpg
+    width: 640
+    height: 800
+  - id: "17847562703863946"
+    permalink: https://www.instagram.com/p/CkJz_iUscza/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17847562703863946.jpg
+    width: 640
+    height: 791
+  - id: "17971325743880493"
+    permalink: https://www.instagram.com/p/CkJz9dcsxAj/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17971325743880493.jpg
+    width: 640
+    height: 335
+  - id: "17930979428415531"
+    permalink: https://www.instagram.com/p/CkJV5E3LG5J/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17930979428415531.jpg
+    width: 640
+    height: 480
+  - id: "18010429570477758"
+    permalink: https://www.instagram.com/p/CkJVjJrLrvj/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/18010429570477758.jpg
+    width: 640
+    height: 481
+  - id: "17864250509801213"
+    permalink: https://www.instagram.com/p/CkJT_UUL4Ug/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17864250509801213.jpg
+    width: 640
+    height: 449
+  - id: "18037799641365325"
+    permalink: https://www.instagram.com/p/CkJT-2VL3ih/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/18037799641365325.jpg
+    width: 640
+    height: 446
+  - id: "17956082702132897"
+    permalink: https://www.instagram.com/p/CkJT-POrukl/
+    date: 2022-10-25
+    type: image
+    image: images/instagram/17956082702132897.jpg
+    width: 640
+    height: 445
