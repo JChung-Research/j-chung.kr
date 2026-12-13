@@ -43,8 +43,8 @@
   start: "2024-01"
   end: "2024-08"
   text: >-
-    Enhanced the occupant behavior schema obXML (v1.4) and converted the occupant behavior simulator obFMU from C++
-    to Python.
+    Enhanced obXML (v1.4), the DOE-supported occupant behavior schema used with EnergyPlus, to improve its
+    interoperability with BIM models.
 
 - role: Intern, Sustainable Active and Passive Mechanical Systems Simulation and Optimization
   org: Autodesk
