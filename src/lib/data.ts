@@ -155,6 +155,8 @@ const Software = z.array(
     visibility: z.enum(['public', 'private']),
     repo: opt(z.string().url()),
     license: opt(str),
+    doi: opt(z.string().regex(/^10\.\d{4,}\/\S+$/, 'a DOI without https://doi.org/')),
+    doi_source: opt(str),
     theme: themeSlug,
     home: z.boolean().default(false),
     drawing: opt(z.enum(['orbit', 'medical', 'obxml', 'ifcjson'])),
@@ -169,6 +171,7 @@ const Software = z.array(
     if (s.visibility === 'public' && !s.repo) ctx.addIssue({ code: 'custom', path: ['repo'], message: 'public entries need the repository URL' });
     if (s.visibility === 'private' && s.repo) ctx.addIssue({ code: 'custom', path: ['repo'], message: 'private entries link no repository' });
     if (s.image && !s.image_alt) ctx.addIssue({ code: 'custom', path: ['image_alt'], message: 'an image needs image_alt' });
+    if (Boolean(s.doi) !== Boolean(s.doi_source)) ctx.addIssue({ code: 'custom', path: ['doi_source'], message: 'doi and doi_source go together' });
     if (s.image && s.drawing) ctx.addIssue({ code: 'custom', path: ['image'], message: 'use either drawing or image, not both' });
   }),
 );

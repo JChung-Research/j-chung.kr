@@ -73,11 +73,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
                     <ul class="ec-tags" aria-labelledby={`stack-${s.id}`}>{s.stack.map((x) => <li>{x}</li>)}</ul>
                   </div>
                 )}
-                {(papers.length > 0 || video) && (
+                {(papers.length > 0 || video || s.doi) && (
                   <p class="related">
                     {papers.length > 0 && <>{papers.length === 1 ? 'Paper' : 'Papers'}: <Fragment set:html={papers.map((p) => `<a href="${p.href}">${p.label}</a>`).join(' · ')} /></>}
                     {papers.length > 0 && video && <br />}
                     {video && <>Video: <a href={video.href}>{video.label}</a></>}
+                    {s.doi && (papers.length > 0 || video) && <br />}
+                    {s.doi && <>{s.doi_source} DOI: <a href={`https://doi.org/${s.doi}`}>{s.doi}</a></>}
                   </p>
                 )}
                 {s.repo
@@ -98,6 +100,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
                   <p class="d">{s.description}</p>
                   {s.stack.length > 0 && <ul class="ec-tags sm" aria-label={`${s.name} stack`}>{s.stack.map((x) => <li>{x}</li>)}</ul>}
                   {papers.length > 0 && <p class="related">{papers.length === 1 ? 'Paper' : 'Papers'}: <Fragment set:html={papers.map((p) => `<a href="${p.href}">${p.label}</a>`).join(' · ')} /></p>}
+                  {s.doi && <p class="related">{s.doi_source} DOI: <a href={`https://doi.org/${s.doi}`}>{s.doi}</a></p>}
                   {s.repo ? <p class="mono"><a class="ref" href={s.repo}>[repo]</a></p> : <p class="sw-private">Code not public</p>}
                 </li>
               );

@@ -10,6 +10,8 @@
 #                repository (the page says "Code not public" and links nothing)
 #   repo         repository URL, only for public entries
 #   license      optional, e.g. MIT (shown as "MIT License"); leave empty if the repository states none
+#   doi          optional software DOI, e.g. the DOE CODE DOI 10.11578/dc.20261028.1 (without https://doi.org/)
+#   doi_source   who issued it, e.g. DOE CODE (shown as "DOE CODE DOI:"); required with doi
 #   theme        research theme slug (section on /software/; the theme page may feature it)
 #   home         true = also listed in the homepage Software section (keep it to three)
 #   drawing      optional project drawing shown with the entry: orbit | medical | obxml | ifcjson
@@ -47,6 +49,8 @@
   visibility: public
   repo: https://github.com/JChung-Research/ornl-building-interactive-toolkit
   license: Apache-2.0
+  doi: 10.11578/dc.20261028.1
+  doi_source: DOE CODE
   theme: grid-interactive-efficient-buildings
   home: true
   drawing: orbit
