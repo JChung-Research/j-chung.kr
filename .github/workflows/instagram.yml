@@ -4,11 +4,10 @@ name: Copy Instagram posts
 # commit them and redeploy the site. Run it by hand from the Actions tab after adding the secrets.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
-#   INSTAGRAM_TOKEN  the long-lived token from the Meta App Dashboard (Instagram > API setup with Instagram login)
-#   SECRETS_PAT      a fine-grained GitHub token for this repository only, permission "Secrets: Read and write";
-#                    used only to store the renewed Instagram token back in INSTAGRAM_TOKEN
-# Without SECRETS_PAT the token is not renewed (a renewal may change it, and an unsaved new token would be lost), so it
-# expires 60 days after it was generated.
+#   INSTAGRAM_TOKEN  the token from the Meta App Dashboard. The owner's is a system user token (EAA..., "API setup
+#                    with unified login"), which does not expire and needs no renewal.
+#   SECRETS_PAT      only for a 60-day Instagram token (IG..., "API setup with Instagram login"): a fine-grained GitHub
+#                    token for this repository only, "Secrets: Read and write", used to store the renewed token.
 
 on:
   schedule:
@@ -34,14 +33,12 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Renew the Instagram token
+      - name: Renew the Instagram token (60-day Instagram tokens only)
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           IG_TOKEN_OUT: ${{ runner.temp }}/ig_token
           HAS_PAT: ${{ secrets.SECRETS_PAT != '' }}
-        run: |
-          if [ "$HAS_PAT" = "true" ]; then node scripts/instagram-sync.mjs refresh
-          else echo "::warning::SECRETS_PAT is not set; the Instagram token is not renewed."; fi
+        run: node scripts/instagram-sync.mjs refresh
 
       - name: Store the renewed token
         env:

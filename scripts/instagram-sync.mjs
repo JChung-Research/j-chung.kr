@@ -2,11 +2,18 @@
 // src/data/instagram.yml, which the Design page reads. Run by .github/workflows/instagram.yml every week; the site build
 // never calls Instagram, so if this script fails the last copied posts stay on the site.
 //
-//   node scripts/instagram-sync.mjs refresh   renews the 60-day Instagram token; writes the new token to the file named
+//   node scripts/instagram-sync.mjs refresh   renews a 60-day Instagram token; writes the new token to the file named
 //                                             by IG_TOKEN_OUT (the workflow stores it back in the INSTAGRAM_TOKEN secret)
 //   node scripts/instagram-sync.mjs fetch     copies the latest posts
 //
-// Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT (refresh only), IG_COUNT (posts to keep, default 8).
+// Two kinds of token work:
+//   EAA...  system user token from the App Dashboard's "API setup with unified login" (apps created from late 2026).
+//           It does not expire. Calls go to graph.facebook.com; the account is the system user's assigned Instagram
+//           account (me/assigned_instagram_accounts). Nothing to renew. (This is the owner's token.)
+//   IG...   Instagram user token ("API setup with Instagram login", older apps). Valid 60 days; calls go to
+//           graph.instagram.com/me; renewed weekly, which needs the SECRETS_PAT secret to store the new token.
+//
+// Env: IG_TOKEN (the INSTAGRAM_TOKEN secret), IG_TOKEN_OUT and HAS_PAT (refresh only), IG_COUNT (posts, default 8).
 // The token is never printed. Captions are not copied (the page shows images only); alt text comes from the post's
 // own Instagram alt text, when set. Images are at most 640 px wide, re-encoded without metadata (owner's rule: no
 // high-resolution images on the site).
@@ -19,12 +26,13 @@ import sharp from 'sharp';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src/data/instagram.yml');
 const IMG_DIR = join(ROOT, 'public/images/instagram');
-// IG_API_BASE is only for local tests against a stub server.
-const API = process.env.IG_API_BASE || 'https://graph.instagram.com';
 const VERSION = 'v27.0';
 const MAX_W = 640;
 const COUNT = Number(process.env.IG_COUNT || 8);
-const token = process.env.IG_TOKEN;
+const token = process.env.IG_TOKEN?.trim();
+const IG_TOKEN_KIND = token?.startsWith('IG');
+// IG_API_BASE is only for local tests against a stub server.
+const API = process.env.IG_API_BASE || (IG_TOKEN_KIND ? 'https://graph.instagram.com' : 'https://graph.facebook.com');
 
 const die = (msg) => { console.error(`::error::${msg}`); process.exit(1); };
 if (!token) {
@@ -49,6 +57,14 @@ async function api(path, params = {}) {
 }
 
 async function refresh() {
+  if (!IG_TOKEN_KIND) {
+    console.log('System user token: it does not expire, nothing to renew.');
+    return;
+  }
+  if (process.env.HAS_PAT !== 'true') {
+    console.log('::warning::SECRETS_PAT is not set, so the 60-day Instagram token is not renewed.');
+    return;
+  }
   const out = process.env.IG_TOKEN_OUT;
   if (!out) die('IG_TOKEN_OUT is not set.');
   try {
@@ -78,10 +94,19 @@ async function imageUrl(m) {
 }
 
 async function fetchPosts() {
-  const me = await api(`${VERSION}/me`, { fields: 'user_id,username' });
+  let me;
+  if (IG_TOKEN_KIND) {
+    me = await api(`${VERSION}/me`, { fields: 'user_id,username' });
+    me.mediaPath = `${VERSION}/me/media`;
+  } else {
+    const accounts = await api(`${VERSION}/me/assigned_instagram_accounts`, { fields: 'id,username' });
+    const acct = accounts.data?.[0];
+    if (!acct) die('The token has no Instagram account assigned (App Dashboard: assign the account to the system user).');
+    me = { username: acct.username, mediaPath: `${VERSION}/${acct.id}/media` };
+  }
   const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text';
   const posts = [];
-  let page = await api(`${VERSION}/me/media`, { fields, limit: String(Math.max(COUNT, 12)) });
+  let page = await api(me.mediaPath, { fields, limit: String(Math.max(COUNT, 12)) });
   while (posts.length < COUNT) {
     for (const m of page.data ?? []) {
       if (posts.length >= COUNT) break;
