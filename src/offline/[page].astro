@@ -1,0 +1,40 @@
+---
+// The two pages of the offline version (SITE_MODE=offline in astro.config.mjs, which builds them and publishes "home" as
+// the homepage and "404" as the not-found page). Not part of the normal site. Text approved by the owner, 2026-12-13.
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+import { profile } from '../lib/data';
+import { CV_REDIRECTS } from '../lib/redirects';
+
+export const getStaticPaths = () => [{ params: { page: 'home' } }, { params: { page: '404' } }];
+
+const isHome = Astro.params.page === 'home';
+const NAMES = { 'ornl-profile': 'ORNL profile', 'google-scholar': 'Google Scholar', orcid: 'ORCID', linkedin: 'LinkedIn' } as const;
+const name = `${profile.name}, ${profile.suffix}`;
+---
+{isHome
+  ? <Base bare path={url('')} description={`${name} This website is temporarily offline.`}>
+      <section class="off">
+        <h1>{profile.name}<span class="phd">, {profile.suffix}</span></h1>
+        <p class="lede">This website is temporarily offline.</p>
+        <ul class="off-links">
+          {CV_REDIRECTS.map((r) => <li><a href={r.to}>{NAMES[r.path]}</a></li>)}
+        </ul>
+        <p class="off-mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      </section>
+    </Base>
+  : <Base bare path={url('404.html')} title="Page not found" description="This page does not exist." noindex>
+      <section class="off">
+        <h1>Page not found</h1>
+        <p class="lede">This website is temporarily offline.</p>
+        <ul class="off-links"><li><a href={url('')}>{name}</a></li></ul>
+      </section>
+    </Base>}
+
+<style>
+  .off{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:48px 0}
+  .off .phd{margin-left:0}
+  .off .lede{padding-top:20px;border-top:1px solid var(--rule);max-width:47rem}
+  .off-links{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 1rem/1.5 var(--display)}
+  .off-mail{font:500 1rem/1.5 var(--display)}
+</style>

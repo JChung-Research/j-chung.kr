@@ -2,7 +2,7 @@
 // Masthead from Mockup A: J. tile + "Jihoon Chung, Ph.D." in the name face (title-options.html, option C),
 // main navigation (fixed order), light/dark switch. No email address in the header: Contact leads to a form.
 import JMark from './JMark.astro';
-import { url, pagePath } from '../lib/site';
+import { url, pagePath, IS_OFFLINE } from '../lib/site';
 import { profile } from '../lib/data';
 
 const NAV = [
@@ -22,13 +22,13 @@ const isCurrent = (p: string) => (p === '' ? here === '' : here.startsWith(p));
 ---
 <header class="mast">
   <a class="mark" href={url('')}><JMark /><span class="wm-name">{profile.name}<span class="lt">, {profile.suffix}</span></span></a>
-  <nav aria-label="Main">
+  {!IS_OFFLINE && <nav aria-label="Main">
     <ul>
       {NAV.map((item) => (
         <li><a href={url(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a></li>
       ))}
     </ul>
-  </nav>
+  </nav>}
   <div class="mast-end">
     <!-- Light/dark switch: shown by the page script (Base.astro), so it stays hidden without JS. -->
     <button class="theme-tg" type="button" aria-label="Switch color mode" title="Switch color mode" hidden>

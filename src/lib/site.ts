@@ -3,6 +3,8 @@
 
 export const SITE_MODE = __SITE_MODE__;
 export const IS_PREVIEW = SITE_MODE === 'preview';
+/** The site is switched off for a while (astro.config.mjs): no menu, no link preview image, only the homepage in search. */
+export const IS_OFFLINE = SITE_MODE === 'offline';
 export const GOATCOUNTER_CODE = __GOATCOUNTER_CODE__;
 
 /** Build year, used in the footer. The yearly scheduled rebuild keeps it current. */

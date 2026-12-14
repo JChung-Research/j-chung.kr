@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   sync:
+    # Paused while the site is offline (repository variable SITE_MODE=offline, see CLAUDE.md).
+    if: vars.SITE_MODE != 'offline'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Repository variables (Settings > Secrets and variables > Actions > Variables).
-      # SITE_MODE=preview for the preview repository; leave unset for production (j-chung.kr).
+      # SITE_MODE: production = the full site; offline = only the personal links, the CV page and a short notice.
       SITE_MODE: ${{ vars.SITE_MODE }}
       # GoatCounter site code; leave unset for no analytics.
       GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}

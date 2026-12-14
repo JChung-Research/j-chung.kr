@@ -35,16 +35,40 @@ npm run build                       # production build into dist/ (https://j-chu
 SITE_MODE=preview npm run build     # preview build (https://jchung-research.github.io/j-chung.kr/, noindex)
 npm run check                       # build + verify links, CV redirects, no dashes (run before every push)
 SITE_MODE=preview npm run check     # same, in preview mode
+SITE_MODE=offline npm run check     # same, for the offline version (see "Offline version")
 SITE_MODE=preview npx astro preview # serve the preview build at http://localhost:4321/j-chung.kr/
 ```
 
-Build modes are decided in one place, `astro.config.mjs` (`SITE_MODE`). In GitHub Actions the mode comes
-from the repository variable `SITE_MODE` (set it to `preview` in the preview repository; leave it unset for
-production). Analytics: set the repository variable `GOATCOUNTER_CODE` (the `xxx` of `xxx.goatcounter.com`);
+Build modes are decided in one place, `astro.config.mjs` (`SITE_MODE`: production, preview or offline; any other
+value stops the build). In GitHub Actions the mode comes from the repository variable `SITE_MODE`
+(`gh variable get SITE_MODE -R JChung-Research/j-chung.kr`). Analytics: set the repository variable `GOATCOUNTER_CODE` (the `xxx` of `xxx.goatcounter.com`);
 unset means no analytics tag at all.
 
 Every internal link or asset must go through `url()` from `src/lib/site.ts` (base-aware). `npm run check`
 fails on a root-relative link that ignores the base.
+
+## Offline version
+
+`SITE_MODE=offline` switches the site off for a while (the owner's choice, 2026-12-13). Only these stay: the four CV
+redirects, `/cv/` without the menu and with noindex, a short "temporarily offline" homepage (the only page left in
+search results), the Google and Naver ownership proofs, the icons, `robots.txt` and a sitemap with the homepage. Every
+other address and image is a 404. The two offline pages are in `src/offline/`; the list of files is `OFFLINE_KEEP` in
+`astro.config.mjs`, with a second copy in `scripts/check.mjs`. The Instagram job skips itself while offline.
+
+Never unpublish GitHub Pages, remove the custom domain or make the repository private to take the site offline: the
+personal links would stop working.
+
+Switch (only when the owner asks; use `offline` or `production`):
+
+```sh
+gh workflow enable deploy.yml -R JChung-Research/j-chung.kr      # GitHub turns scheduled workflows off after 60 quiet days
+gh workflow enable instagram.yml -R JChung-Research/j-chung.kr   # (an error "already enabled" is fine)
+gh variable set SITE_MODE --body production -R JChung-Research/j-chung.kr
+gh workflow run deploy.yml --ref main -R JChung-Research/j-chung.kr
+```
+
+Then wait up to 10 minutes (CDN cache) and compare the live pages with a local build of the same mode. After going back
+to production, ask the owner to resubmit the sitemap in Google Search Console and Naver Search Advisor.
 
 ## Where things are
 

@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Icons from '../components/Icons.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { IS_PREVIEW, GOATCOUNTER_CODE, url, absUrl } from '../lib/site';
+import { IS_PREVIEW, IS_OFFLINE, GOATCOUNTER_CODE, url, absUrl } from '../lib/site';
 import { profile } from '../lib/data';
 
 interface Props {
@@ -17,16 +17,20 @@ interface Props {
   ogType?: 'website' | 'profile' | 'article';
   /** true for pages that should never be indexed (404). */
   noindex?: boolean;
+  /** true = no masthead and no footer (the offline pages in src/offline/). */
+  bare?: boolean;
+  /** Path of the page when it is published somewhere else than its route (src/offline/). */
+  path?: string;
 }
 
-const { title, description, jsonLd, ogType = 'website', noindex = false } = Astro.props;
+const { title, description, jsonLd, ogType = 'website', noindex = false, bare = false, path } = Astro.props;
 // Browser-tab title format: the ONE place it is defined. Pages pass only their own `title` prop.
 const siteName = `${profile.name}, ${profile.suffix}`;
 const HOME_TITLE = 'Jihoon Chung | Building Scientist, Developer & Designer';
 const fullTitle = title ? `${title} | ${siteName}` : HOME_TITLE;
 // Site ownership for Naver Search Advisor (homepage, production only). Google's is public/google31c88182333a88b5.html.
 const NAVER_VERIFICATION = '8ca735e4acb0e9177fafcdacd8391ba1ddb75f6f';
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pageUrl = new URL(path ?? Astro.url.pathname, Astro.site).href;
 const ogImage = absUrl(profile.headshot);
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
@@ -61,10 +65,10 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={pageUrl}>
-  <meta property="og:image" content={ogImage}>
-  <meta property="og:image:width" content={String(profile.headshot_width)}>
-  <meta property="og:image:height" content={String(profile.headshot_height)}>
-  <meta property="og:image:alt" content={profile.headshot_alt}>
+  {!IS_OFFLINE && <meta property="og:image" content={ogImage}>}
+  {!IS_OFFLINE && <meta property="og:image:width" content={String(profile.headshot_width)}>}
+  {!IS_OFFLINE && <meta property="og:image:height" content={String(profile.headshot_height)}>}
+  {!IS_OFFLINE && <meta property="og:image:alt" content={profile.headshot_alt}>}
   <meta name="twitter:card" content="summary">
   <link rel="icon" href={url('favicon.ico')} sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href={url('apple-touch-icon-32x32.png')}>
@@ -83,11 +87,11 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap" id="top">
   <div class="frame">
-    <Header />
+    {!bare && <Header />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </div>
   </div>
   <script is:inline>

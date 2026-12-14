@@ -4,8 +4,8 @@
 //   2. the four CV-printed redirect pages exist with the right targets;
 //   3. no em dash or en dash in visible text;
 //   4. mode rules: preview = noindex on every page, Disallow robots, no sitemap, no PDFs; production = sitemap;
-//      no CNAME anywhere;
-//   5. the full-list pages behind the homepage highlights exist, are linked from the homepage and,
+//      no CNAME anywhere; offline = nothing outside the short list below, no menu, only the homepage in search;
+//   5. (not offline) the full-list pages behind the homepage highlights exist, are linked from the homepage and,
 //      in production, are in the sitemap;
 //   6. images in public/images/ follow the owner's rule of no high-resolution images: at most 1400 px on the long
 //      side (Instagram copies at most 640 px wide), with no EXIF, XMP or embedded location data.
@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE, SITE, IS_PREVIEW, SITE_MODE } from '../astro.config.mjs';
+import { BASE, SITE, IS_PREVIEW, IS_OFFLINE, SITE_MODE } from '../astro.config.mjs';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -188,14 +188,33 @@ if (IS_PREVIEW) {
   if (!robots.includes(`Sitemap: ${SITE_ROOT}sitemap-index.xml`)) fail('production: robots.txt does not point to the sitemap');
 }
 
+const sitemapXml = files.filter((f) => /sitemap-\d+\.xml$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
+if (IS_OFFLINE) {
+  // Kept here on purpose as a second, independent copy of OFFLINE_KEEP in astro.config.mjs.
+  const ALLOWED = new Set(['index.html', '404.html', 'cv/index.html', 'google31c88182333a88b5.html', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml',
+    'favicon.ico', 'apple-touch-icon.png', 'apple-touch-icon-32x32.png', 'android-chrome-192x192.png', 'android-chrome-512x512.png', 'site.webmanifest',
+    ...Object.keys(CV_REDIRECTS).map((p) => `${p}/index.html`)]);
+  const built = new Set(files.map(rel));
+  for (const f of built) if (!ALLOWED.has(f) && !/^_astro\/[^/]+\.css$/.test(f)) fail(`offline: ${f} must not be published`);
+  for (const f of ALLOWED) if (!built.has(f)) fail(`offline: ${f} is missing`);
+  const read = (f) => (built.has(f) ? readFileSync(join(DIST, f), 'utf8') : '');
+  const home = read('index.html');
+  if (!home.includes('This website is temporarily offline.')) fail('offline: the homepage is not the offline page');
+  if (/name="robots"/.test(home) || !home.includes(`<link rel="canonical" href="${SITE_ROOT}">`)) fail('offline: the homepage must stay in search results (no robots tag, canonical to itself)');
+  if (!home.includes('name="naver-site-verification"')) fail('offline: the Naver ownership tag is missing from the homepage');
+  for (const f of ['cv/index.html', '404.html']) if (!/<meta name="robots" content="noindex, nofollow">/.test(read(f))) fail(`offline: ${f} lacks noindex, nofollow`);
+  for (const page of htmlFiles) if (/<nav aria-label="Main"/.test(readFileSync(page, 'utf8'))) fail(`offline: ${rel(page)} still has the menu`);
+  const locs = [...sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  if (locs.length !== 1 || locs[0] !== SITE_ROOT) fail(`offline: the sitemap must list only ${SITE_ROOT} (found: ${locs.join(', ') || 'nothing'})`);
+}
+
 // ---------- 5. full-list pages linked from the homepage highlights ----------
 const HOME_LIST_PAGES = ['news/', 'software/', 'design/', 'publications/'];
 const homeFile = join(DIST, 'index.html');
 const homeHrefs = existsSync(homeFile)
   ? new Set([...readFileSync(homeFile, 'utf8').matchAll(/<a\s[^>]*href=["']([^"']+)["']/gi)].map((m) => decode(m[1])))
   : new Set();
-const sitemapXml = walk(DIST).filter((f) => /sitemap-\d+\.xml$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
-for (const page of HOME_LIST_PAGES) {
+for (const page of IS_OFFLINE ? [] : HOME_LIST_PAGES) {
   linkCount++;
   if (!existsSync(join(DIST, page, 'index.html'))) fail(`/${page} is missing`);
   if (!homeHrefs.has(BASE_PATH + page)) fail(`homepage does not link to ${BASE_PATH}${page}`);

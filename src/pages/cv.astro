@@ -5,7 +5,7 @@
 // The preview build leaves PDFs out (astro.config.mjs), so there a set CV_FILE shows a short note instead of the link.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { url, IS_PREVIEW } from '../lib/site';
+import { url, IS_PREVIEW, IS_OFFLINE } from '../lib/site';
 import { profile, experience, education, spanYm, educationFieldHtml } from '../lib/data';
 
 const CV_FILE: string = '';
@@ -18,7 +18,7 @@ const jobs = experience.map((e) => {
   return { ...e, from, to };
 });
 ---
-<Base title="CV" description={`CV of ${profile.name}, ${profile.suffix}: research and work experience, education and credentials${SHOW_PDF ? ', with the full CV as a PDF' : ''}.`}>
+<Base title="CV" description={`CV of ${profile.name}, ${profile.suffix}: research and work experience, education and credentials${SHOW_PDF ? ', with the full CV as a PDF' : ''}.`} noindex={IS_OFFLINE}>
   <PageHead crumbs={[{ label: 'Home', href: '' }, { label: 'CV' }]} title="CV" lede={role}>
     {SHOW_PDF && <a class="repo cv-dl" href={url(CV_FILE)} type="application/pdf"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span><b>{CV_LABEL}</b><i>{CV_FILE.split('/').pop()}</i></span></a>}
     {CV_FILE && IS_PREVIEW && <p class="body-f">The CV PDF is left out of this preview.</p>}
