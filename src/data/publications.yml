@@ -63,7 +63,7 @@
   bibtex: chung2026webui
   short: ORNL/TM-2026/4715
   themes: [grid-interactive-efficient-buildings]
-  selected: true
+  selected: false
 
 - id: tm4854
   type: report
@@ -142,7 +142,7 @@
   bibtex: chung2021specifications
   short: Automation in Construction 2021
   themes: []
-  selected: false
+  selected: true
 
 - id: kjcem2020
   type: journal
@@ -208,7 +208,7 @@
   bibtex: chung2024ifcjson
   short: ICCCBE 2024
   themes: [interoperable-digital-twins]
-  selected: true
+  selected: false
 
 - id: i3ce2024
   type: conference
@@ -254,7 +254,7 @@
   bibtex: chung2023pollutants
   short: CAAD Futures 2023
   themes: [human-building-interaction]
-  selected: true
+  selected: false
 
 - id: swocot2023
   type: conference

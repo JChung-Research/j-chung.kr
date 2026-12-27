@@ -6,7 +6,7 @@
 #   organizer  optional, e.g. IBPSA-USA
 #   place      optional city
 #   kind       talk | invited | poster | panel | workshop. The CV's [Oral] is "talk", [Poster] is "poster"; use
-#              "invited" only where the CV marks that talk as invited.
+#              "invited" only where the CV or the owner says that the talk was invited.
 #   note       optional short fact from the CV, e.g. a prize (shown after the event)
 #   link       optional URL (slides, recording or event page)
 #   themes     research theme slugs (the talk appears on those theme pages)
@@ -22,8 +22,22 @@
 #   link:
 #   themes: [grid-interactive-efficient-buildings]
 #
-# Checked against the CV (CV_Jihoon Chung_20260609) on 2026-11-01. Two CV dates disagree with other records; see
-# personal-website/research/compare-2026-11-01-stage2/source-check.md (ISARC 2020, Reunion & Homecoming 2024).
+# Checked against the CV (CV_Jihoon_Chung_20261227_general) on 2026-12-27: the 16 talks and their dates agree
+# (KICEM 2018 shows the month only, because the CV gives two different days).
+
+- date: "2026-11-05"
+  title: "Digital Twins for Building Operations: From Data Integration to Scalable Building Control"
+  event: Regular Seminar
+  organizer: Global Network of Korean Building Technologists and Scientists
+  kind: invited
+  themes: [interoperable-digital-twins, grid-interactive-efficient-buildings]
+
+- date: "2026-10-22"
+  title: An Open-Source and Scalable Framework for Smart Energy Management System in Small and Medium-Sized Commercial Buildings
+  event: IBUILD Community Professional Development seminar
+  organizer: ORISE
+  kind: invited
+  themes: [grid-interactive-efficient-buildings]
 
 - date: "2026-05-13"
   title: Bridging the Gap Between Smart Building Devices and Accessible Energy Management Software for Small and Medium-Sized Commercial Buildings
@@ -36,7 +50,7 @@
   title: "Digital Twin: Multidisciplinary Co-Simulation Ecosystem"
   event: GRIDD Lunch & Learn
   organizer: École de technologie supérieure, University of Québec
-  kind: talk
+  kind: invited
   themes: [interoperable-digital-twins]
 
 - date: "2024-08-29"
@@ -53,9 +67,6 @@
   kind: panel
   themes: []
 
-# The CV gives September 27, 2023 for this poster, but names the event Reunion & Homecoming 2024 and lists it between
-# the December 3, 2024 and August 29, 2024 talks (the 2023 edition is the October 13, 2023 entry below). Dated 2024 from
-# the event name and the CV's order; the owner is asked to confirm.
 - date: "2024-09-27"
   title: A framework of BIM & IoT-based Building Infrastructure for Monitoring Indoor Air Quality and Occupant Behavior
   event: Research Showcase, Reunion & Homecoming 2024
@@ -112,8 +123,6 @@
   note: Also an oral presentation, 3rd prize in the podium presentations
   themes: [human-building-interaction]
 
-# The CV dates this talk October 28, 2022; the 37th ISARC was held in October 2020 (the CV's own proceedings entry:
-# 27 to 28 Oct. 2020; IAARC and Crossref: 2020). Dated to the conference.
 - date: "2020-10-28"
   title: A Systematic Review of 3D Concrete Printers from 1997 to 2020
   event: 37th International Symposium on Automation and Robotics in Construction (ISARC)

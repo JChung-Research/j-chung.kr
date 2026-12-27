@@ -38,7 +38,7 @@
 - org: CodePath
   place: USA
   start: "2025-07"
-  end:
+  end: "2025-11"
   items:
     - section: mentoring
       role: Mentor
@@ -49,14 +49,14 @@
 - org: Mentors in Tech
   place: USA
   start: "2025-07"
-  end:
+  end: "2026-07"
   items:
     - section: mentoring
       role: Mentor
       title: Mentors in Tech
-      when: July 2025 to present
+      when: July 2025 to July 2026
       text: >-
-        Advising U.S. college students on application strategies and interview preparation for software engineering
+        Advised U.S. college students on application strategies and interview preparation for software engineering
         positions at tech companies. One student I advised earned a Meta MLH Summer Fellowship.
 
 - org: Microsoft TEALS
@@ -73,7 +73,7 @@
     - section: programming
       role: Programming Teaching Assistant
       title: AP Computer Science A
-      where: El Camino High School, San Francisco, CA
+      where: El Camino High School, South San Francisco, CA
       when: Spring 2024
 
 - org: Lawrence Berkeley National Laboratory

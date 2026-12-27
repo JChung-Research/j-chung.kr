@@ -10,6 +10,13 @@
 #   text: Paper on ... published in Energy and Buildings.
 #   link: { url: "https://doi.org/10.xxxx/xxxx", label: DOI }
 
+- date: "2026-10"
+  text: >-
+    Released ORBIT, the ORNL Building Interactive Toolkit, as open-source software for building energy management in
+    small and medium-sized commercial buildings
+    ([GitHub](https://github.com/JChung-Research/ornl-building-interactive-toolkit),
+    [[DOI]](https://doi.org/10.11578/dc.20261028.1)).
+
 - date: "2026-09"
   text: >-
     Two first-author ORNL technical reports published on OSTI: a generalizable web user interface for

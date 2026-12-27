@@ -7,7 +7,11 @@ GitHub Pages by `.github/workflows/deploy.yml`. Content lives in `src/data/*.yml
 
 - Every claim must trace to `/Users/jihoon.ai/projects/faculty-applications/masters/canonical-facts.md`
   or the latest CV. If it is not there, do not add it; ask the owner.
-- Funded-project role is **"contributor and developer"**. Never "lead", "PI", "principal investigator", "managed".
+- Role on sponsored projects: **"Contributor"**; for ORBIT, **"designer and developer"** (both as on the CV). Never "lead", "PI",
+  "principal investigator" or "managed" for a project the owner did not lead.
+- Never list work in progress, submitted or under review, or proposals that are not funded.
+- **No CV PDF on the site** (the owner's decision, 2026-12-27, for privacy): no page shows, links or mentions one. The owner
+  shares it through an address that they send to people, see "CV link".
 - No unpublished numbers. Only numbers already in a published paper or report, or on the CV.
 - No em dashes or en dashes anywhere in site text (use commas, colons, "to" for ranges). `npm run check` enforces this.
 - Never write "trained as an architect".
@@ -50,7 +54,7 @@ fails on a root-relative link that ignores the base.
 ## Offline version
 
 `SITE_MODE=offline` switches the site off for a while (the owner's choice, 2026-12-13). Only these stay: the four CV
-redirects, `/cv/` without the menu and with noindex, a short "temporarily offline" homepage (the only page left in
+redirects, the CV link, `/cv/` without the menu and with noindex, a short "temporarily offline" homepage (the only page left in
 search results), the Google and Naver ownership proofs, the icons, `robots.txt` and a sitemap with the homepage. Every
 other address and image is a 404. The two offline pages are in `src/offline/`; the list of files is `OFFLINE_KEEP` in
 `astro.config.mjs`, with a second copy in `scripts/check.mjs`. The Instagram job skips itself while offline.
@@ -79,7 +83,7 @@ to production, ask the owner to resubmit the sitemap in Google Search Console an
 | Research and work experience (CV page; the ongoing job must match `role` in profile.yml) | `src/data/experience.yml` |
 | News (homepage shows the newest three; /news/ lists all) | `src/data/news.yml` |
 | Publications (journal, conference, report, abstract, article, patent) | `src/data/publications.yml` |
-| Funded projects | `src/data/projects.yml` |
+| Sponsored projects (Grid-Interactive page) | `src/data/projects.yml` |
 | Software (/software/; `home: true` = homepage) | `src/data/software.yml` |
 | Languages & tools strip on /software/ (from the CV skills) | `src/data/skills.yml` |
 | Videos (theme page "Demo" sections; posters in `public/images/videos/`) | `src/data/videos.yml`, `src/components/Video.astro` |
@@ -90,7 +94,7 @@ to production, ask the owner to resubmit the sitemap in Google Search Console an
 | Service (juries shown on /teaching/; other kinds wait for a service page) | `src/data/service.yml` |
 | Redirect pages | `src/lib/redirects.ts` |
 | Search engine ownership (do not remove) | Google: `public/google31c88182333a88b5.html`; Naver: `NAVER_VERIFICATION` in `src/layouts/Base.astro` |
-| CV PDF and its label | `public/cv/`, `src/pages/cv.astro` (`CV_FILE`, `CV_LABEL`) |
+| CV link (never on a page) | `scripts/cv-link.mjs`, `.github/workflows/cv-link.yml`, Actions secrets |
 | Design page work (three areas; images in `public/images/design/`) | `src/data/design.yml`, `scripts/prepare-image.mjs` |
 | Images (size rule above) | `public/images/` |
 | Instagram posts on /design/ (written by the weekly workflow, not by hand) | `src/data/instagram.yml`, `public/images/instagram/`, `src/components/InstagramStrip.astro` |
@@ -170,24 +174,27 @@ theme in file order; the homepage shows the `home: true` entries, at most three)
   drawing:                         # optional project drawing: orbit | medical | obxml | ifcjson
   image:                           # or an image in public/, with image_alt
   papers: [eb2027]                 # publication ids that describe it
+  guide:                           # optional: { label, url } of a public step-by-step guide ("Try it:")
 ```
 
-**Add a funded project** (`src/data/projects.yml`; list order = file order):
+**Add a sponsored project** (`src/data/projects.yml`; list order = file order; ask the owner first, they keep the list short):
 
 ```yaml
 - title: Project title as on the CV
   sponsor: DOE Building Technologies Office
   start: "2027-01"
   end:                              # empty = "to present"
-  role: Contributor and developer
+  role: Contributor
   report_doi:                       # optional; must also be in publications.yml
   theme: grid-interactive-efficient-buildings
 ```
 
-**New CV PDF** (none at launch, the owner adds it later): check its dates and titles against `experience.yml`, add
-`public/cv/Jihoon-Chung-CV-YYYY-MM.pdf`, set `CV_FILE` and `CV_LABEL` in `src/pages/cv.astro`. While `CV_FILE` is
-empty the CV page shows no PDF link or note. Keep an old file only if something links to it. The preview build leaves
-every PDF out (a PDF cannot carry a noindex tag), so the CV PDF only appears on the production site.
+**CV link** (`scripts/cv-link.mjs`, `.github/workflows/cv-link.yml`): the owner shares the full CV as a PDF through an address on
+this site that no page shows. Its name and the repository that holds the PDF are the Actions secrets `CV_LINK_NAME` and
+`CV_LINK_REPO`; do not write them in code, commits or issues. The deploy copies the PDF into the site after the checks; an
+hourly job publishes again when the owner has replaced the PDF. If the repository cannot be read, the PDF that is online
+stays. To change the address: `gh secret set CV_LINK_NAME`, then run the deploy workflow. The link also works in the
+offline version, never in the preview.
 
 **Add a video** (`src/data/videos.yml`; it appears in the "Demo" section of its theme page, click to play):
 

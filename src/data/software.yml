@@ -12,6 +12,7 @@
 #   license      optional, e.g. MIT (shown as "MIT License"); leave empty if the repository states none
 #   doi          optional software DOI, e.g. the DOE CODE DOI 10.11578/dc.20261028.1 (without https://doi.org/)
 #   doi_source   who issued it, e.g. DOE CODE (shown as "DOE CODE DOI:"); required with doi
+#   guide        optional { label, url }: a public step-by-step guide for running the tool (shown as "Try it:")
 #   theme        research theme slug (section on /software/; the theme page may feature it)
 #   home         true = also listed in the homepage Software section (keep it to three)
 #   drawing      optional project drawing shown with the entry: orbit | medical | obxml | ifcjson
@@ -45,12 +46,15 @@
   full_name: ORNL Building Interactive Toolkit
   description: Open-source, scalable software platform for building energy management in small and medium-sized commercial buildings.
   language: TypeScript
-  stack: [Next.js, React, TypeScript, Python, VOLTTRON, GraphQL, Prisma, Docker, BACnet, Modbus, Brick Schema]
+  stack: [Next.js, React, TypeScript, Python, REST APIs, GraphQL, VOLTTRON, Prisma, Docker, Modbus, Brick Schema]
   visibility: public
   repo: https://github.com/JChung-Research/ornl-building-interactive-toolkit
   license: Apache-2.0
   doi: 10.11578/dc.20261028.1
   doi_source: DOE CODE
+  guide:
+    label: ORBIT with two simulated buildings (BOPTEST)
+    url: https://github.com/JChung-Research/ornl-building-interactive-toolkit/blob/v0.2.0/BOPTEST_EXAMPLE.md
   theme: grid-interactive-efficient-buildings
   home: true
   drawing: orbit
@@ -59,7 +63,7 @@
   credit: Built on PNNL's VOLTTRON middleware and AEMS framework, and extended at ORNL.
   features:
     - label: Devices
-      text: Vendor-agnostic device integration over BACnet and Modbus.
+      text: Device integration over open protocols such as Modbus. The current release supports ecobee thermostats and a Modbus power meter.
     - label: Interface
       text: A configuration-driven web application for real-time monitoring, time-series visualization and supervisory control.
     - label: Configuration

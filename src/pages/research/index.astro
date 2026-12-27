@@ -4,9 +4,16 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Diagram from '../../components/diagrams/Diagram.astro';
 import { url } from '../../lib/site';
-import { themes } from '../../lib/data';
+import { themes, pubById } from '../../lib/data';
 
 const intro = 'Three themes, one aim: buildings whose data, controls and interfaces work together.';
+
+// Earlier work: every sentence restates the paper's abstract, the patent's abstract or the CV.
+const earlier = [
+  { kick: '3D concrete printing', title: 'What a printer specification needs', text: 'My master\'s research: a technical specification framework for 3D concrete printers, from 139 papers, 98 printers and a Delphi survey with 22 experts.', label: 'Papers', papers: ['autcon2021', 'isarc2020', 'kjcem2020'] },
+  { kick: 'Printer hardware', title: 'Printing while moving', text: 'Co-inventor of a construction 3D printer that keeps printing while its body moves, so that the size of the printer does not limit the size of the structure.', label: 'Patent', papers: ['kr102207535'] },
+  { kick: 'Construction data', title: 'Defects, sensors and site messages', text: 'A BERT-based multitask classifier for housing defect text, IoT services on real-time data from construction sites, and a co-authored study on managing sites with a text messenger.', label: 'Paper', papers: ['icccbe2020'] },
+];
 ---
 <Base title="Research" description={intro}>
   <PageHead crumbs={[{ label: 'Home', href: '' }, { label: 'Research' }]} title="Research" lede={intro} />
@@ -25,12 +32,14 @@ const intro = 'Three themes, one aim: buildings whose data, controls and interfa
   </section>
 
   <section id="earlier" class="sec g12" aria-labelledby="h-earlier">
-    <header data-reveal class="sec-head side"><div class="hd"><span class="num">02</span><h2 id="h-earlier">Earlier work</h2></div></header>
-    <div class="body-r">
-      <div class="note" data-reveal>
-        <p class="kick">Status</p>
-        <p>This section is being written. It will cover construction IT and design research at Yonsei University, 2018 to 2021, including 3D concrete printing.</p>
-      </div>
-    </div>
+    <header data-reveal class="sec-head"><div class="hd"><span class="num">02</span><h2 id="h-earlier">Earlier work</h2></div><p class="sec-intro">Construction IT at Yonsei University and Saman Corporation, 2018 to 2021, before my Ph.D.</p></header>
+    <ul class="checks body-r" data-reveal-group>
+      {earlier.map((c) => (
+        <li>
+          <p class="kick">{c.kick}</p><h3 class="h3">{c.title}</h3><p class="d">{c.text}</p>
+          <p class="related">{c.label}: <Fragment set:html={c.papers.map((id) => `<a href="${url('publications/')}#p-${id}">${pubById(id).short}</a>`).join(' · ')} /></p>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>

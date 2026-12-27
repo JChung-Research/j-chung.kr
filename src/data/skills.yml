@@ -1,8 +1,7 @@
 # Languages and tools: the "Languages & tools" strip on /software/, from the CV's SKILLS section
-# (CV_Jihoon Chung_20260609). Groups in the order shown. Items keep the CV's names; only the capitalization is
-# normalized (JAVA as Java, Tensorflow as TensorFlow, Pytorch as PyTorch, Sketchup as SketchUp, Contam as CONTAM).
-# The CV's "Others" group is split into simulation, semantic web, and machine learning and statistics; its
-# "Machining" group is shown as hardware and fabrication; "CAD/CAE" as CAD, BIM and analysis.
+# (CV_Jihoon_Chung_20261227_general). Groups in the order shown. Items keep the CV's names. The CV's "Building Controls &
+# Simulation" is shown as two groups; its "Others" group is split into simulation, semantic web, and machine learning and
+# statistics; "CAD/CAE" is shown as CAD, BIM and analysis.
 #   group  label of the group
 #   items  list of names
 #
@@ -15,6 +14,12 @@
 
 - group: JavaScript libraries and tools
   items: [React.js, Node.js, Three.js, ifc.js, Express.js, Node-RED]
+
+- group: Software engineering
+  items: [Git, Automated testing, Continuous integration (GitHub Actions), Docker, REST APIs, Model Context Protocol (MCP)]
+
+- group: Building controls
+  items: [VOLTTRON, BOPTEST, BACnet, Modbus, Brick Schema, Model predictive control]
 
 - group: Simulation
   items: [OpenStudio, EnergyPlus, CONTAM, Functional Mockup Unit, obFMU, EnergyPlusFMU, ContamFMU]
@@ -29,7 +34,7 @@
   items: [Rhino, Grasshopper, Ladybug, Honeybee, Butterfly, Revit, Dynamo, SketchUp, CATIA, AutoCAD, Midas Civil]
 
 - group: Design
-  items: [Adobe Photoshop, Illustrator, InDesign, Premiere Pro, Lightroom, Experience Design]
+  items: [Adobe Photoshop, Illustrator, InDesign, Premiere Pro, Lightroom, XD]
 
-- group: Hardware and fabrication
-  items: [Arduino, Raspberry Pi, 3D printer, Laser cutter]
+- group: Prototyping and fabrication
+  items: [Arduino, Raspberry Pi, 3D printing, Laser cutting]

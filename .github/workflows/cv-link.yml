@@ -1,0 +1,35 @@
+name: Update the CV link
+
+# Every hour: when the owner has replaced the CV PDF, publish the site again, so that the link shows the new version
+# (see scripts/cv-link.mjs). Without the secrets this does nothing.
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cv-link
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - id: pdf
+        run: node scripts/cv-link.mjs changed
+        env:
+          CV_LINK_NAME: ${{ secrets.CV_LINK_NAME }}
+          CV_LINK_REPO: ${{ secrets.CV_LINK_REPO }}
+      - if: steps.pdf.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

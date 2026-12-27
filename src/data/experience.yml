@@ -7,8 +7,8 @@
 #   place  state or country, as on the CV
 #   start  YYYY-MM, in quotes
 #   end    YYYY-MM, in quotes; empty while ongoing ("to present")
-#   text   optional, one sentence restated from the CV (wording rules in CLAUDE.md: "contributor and developer",
-#          "patent applications")
+#   text   optional, a short restatement of the CV (wording rules in CLAUDE.md: "contributor" to projects,
+#          "designer and developer" of ORBIT, "patent applications")
 #
 # The ongoing entry must match "role" in profile.yml (the build checks it), so a job change needs both files.
 
@@ -17,7 +17,10 @@
   place: Tennessee
   start: "2025-05"
   end:
-  text: Contributor and developer on three DOE Building Technologies Office projects on grid-interactive efficient buildings.
+  text: >-
+    Contributor to 11 sponsored projects, nine of them funded by the DOE Building Technologies Office. Designer and
+    developer of ORBIT, an open-source building energy management platform, and first author of three ORNL technical
+    reports.
 
 - role: ORISE Graduate Researcher
   org: Oak Ridge National Laboratory
@@ -37,7 +40,7 @@
     Ph.D. research on a cross-domain interoperability framework integrating building information modeling, building
     energy modeling, building automation systems and occupant behavior.
 
-- role: Visiting Ph.D. Student
+- role: Research Affiliate
   org: Lawrence Berkeley National Laboratory
   place: California
   start: "2024-01"

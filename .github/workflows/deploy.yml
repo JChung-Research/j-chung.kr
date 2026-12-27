@@ -35,6 +35,11 @@ jobs:
       - run: npm ci
       # Builds the site, then verifies links, the CV-printed redirects and the no-dash rule.
       - run: npm run check
+      # The owner's link to the CV PDF (see scripts/cv-link.mjs). Without the secrets this does nothing.
+      - run: node scripts/cv-link.mjs add
+        env:
+          CV_LINK_NAME: ${{ secrets.CV_LINK_NAME }}
+          CV_LINK_REPO: ${{ secrets.CV_LINK_REPO }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -171,6 +171,7 @@ const Software = z.array(
     license: opt(str),
     doi: opt(z.string().regex(/^10\.\d{4,}\/\S+$/, 'a DOI without https://doi.org/')),
     doi_source: opt(str),
+    guide: opt(z.object({ label: str, url: z.string().url() })),
     theme: themeSlug,
     home: z.boolean().default(false),
     drawing: opt(z.enum(['orbit', 'medical', 'obxml', 'ifcjson'])),

@@ -25,9 +25,9 @@ const lede =
 const themePubs = publications.filter((p) => p.themes.includes(SLUG));
 const groups = groupPublications(themePubs);
 const themeProjects = projects.filter((p) => p.theme === SLUG);
+const roles = [...new Set(themeProjects.map((p) => p.role))];
 // Recent projects in this theme: short list in the page head, linking to their cards on the homepage.
 const themeRecent = recent.filter((r) => r.theme === SLUG);
-const roles = [...new Set(themeProjects.map((p) => p.role))];
 // The theme's featured tool (software.yml).
 const tool = softwareById('orbit');
 const themeTalks = sortByDateDesc(talks.filter((t) => t.themes.includes(SLUG)));
@@ -44,7 +44,7 @@ const sections = [
   { id: 'approach', label: 'Approach', show: true },
   { id: 'validation', label: 'Validation', show: true },
   { id: 'orbit', label: 'Design + code', show: !!tool },
-  { id: 'projects', label: 'Funded projects', show: themeProjects.length > 0 },
+  { id: 'projects', label: 'Sponsored projects', show: themeProjects.length > 0 },
   { id: 'publications', label: 'Publications', show: themePubs.length > 0 },
   { id: 'talk', label: plural('Talk', themeTalks.length), show: themeTalks.length > 0 },
 ].filter((s) => s.show);
@@ -110,6 +110,7 @@ const sb = publications.find((p) => p.id === 'sb2026') as Publication;
         <div class="aside orbit" data-reveal>
           <div class="prod"><p class="name">{tool.name}</p>{tool.full_name && <p class="meta">{tool.full_name}</p>}</div>
           <p class="d">{tool.description}</p>
+          <p class="related">My role: designer and developer</p>
           <div class="stack">
             <p class="kick" id="stack-h">Stack</p>
             <ul class="ec-tags" aria-labelledby="stack-h">
@@ -118,6 +119,7 @@ const sb = publications.find((p) => p.id === 'sb2026') as Publication;
           </div>
           {tool.credit && <p class="credit">{tool.credit}</p>}
           {tool.doi && <p class="related">{tool.doi_source} DOI: <a href={`https://doi.org/${tool.doi}`}>{tool.doi}</a></p>}
+          {tool.guide && <p class="related">Try it: <a href={tool.guide.url}>{tool.guide.label}</a></p>}
           <a class="repo" href={tool.repo}><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span><b>Source code on GitHub</b><i>{repoSlug(tool.repo)}</i></span></a>
         </div>
       </div>
@@ -131,7 +133,7 @@ const sb = publications.find((p) => p.id === 'sb2026') as Publication;
 
   {themeProjects.length > 0 && (
     <section id="projects" class="sec g12" aria-labelledby="h-projects">
-      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('projects')}</span><h2 id="h-projects">Funded projects</h2><p class="hd-role"><span class="kick">Role</span>{roles.join('; ')}</p></div></header>
+      <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('projects')}</span><h2 id="h-projects">Sponsored projects</h2><p class="hd-role"><span class="kick">Role</span>{roles.join('; ')}</p></div></header>
       <div class="body-r">
         <ol class="pubs" data-reveal-group>
           {themeProjects.map((p) => {
@@ -142,7 +144,7 @@ const sb = publications.find((p) => p.id === 'sb2026') as Publication;
             );
           })}
         </ol>
-        <p class="collab">In collaboration with Pacific Northwest National Laboratory, AReCoS LLC, and the Alliance for Energy Innovation.</p>
+        <p class="collab">In collaboration with Pacific Northwest National Laboratory, AReCoS LLC, and Chiron Real Estate Inc.</p>
       </div>
     </section>
   )}
