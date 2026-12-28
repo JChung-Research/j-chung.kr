@@ -32,11 +32,11 @@ const themeRecent = recent.filter((r) => r.theme === SLUG);
 const tool = softwareById('orbit');
 const themeTalks = sortByDateDesc(talks.filter((t) => t.themes.includes(SLUG)));
 
-// Validation cards (page text). "papers" are publication ids on this page.
-const checks: { kick: string; title: string; text: string; label?: string; papers?: string[] }[] = [
-  { kick: 'Simulation', title: 'BOPTEST emulator', text: 'Simulation-based validation with the DOE-developed BOPTEST emulator across HVAC system types, including fan coil and hydronic systems.', label: 'Paper', papers: ['sb2026'] },
-  { kick: 'Field', title: 'ORNL office building', text: 'Field deployment of the platform in an occupied office building at Oak Ridge National Laboratory.' },
-  { kick: 'Laboratory and literature', title: 'Medical offices and industrial facilities', text: 'Laboratory validation for small and medium-sized medical office buildings, and a literature-based feasibility assessment for small and medium industrial facilities.', label: 'Reports', papers: ['tm4854', 'tm4735'] },
+// Validation cards (page text). "links" are [label, publication id on this page]; a card with two topics names each one.
+const checks: { kick: string; title: string; text: string; links?: [string, string][] }[] = [
+  { kick: 'Simulation', title: 'BOPTEST emulator', text: 'Simulation-based validation with the DOE-developed BOPTEST emulator across HVAC system types, including fan coil and hydronic systems.', links: [['Paper', 'sb2026']] },
+  { kick: 'Field case study', title: 'Occupied office building at ORNL', text: 'Field deployment of the platform in an occupied office building at Oak Ridge National Laboratory.' },
+  { kick: 'Medical offices and industrial facilities', title: 'Laboratory test and feasibility study', text: 'Laboratory validation for small and medium-sized medical office buildings, and a literature-based feasibility assessment for small and medium industrial facilities.', links: [['Office heating and cooling', 'tm4854'], ['Industrial facilities', 'tm4735']] },
 ];
 const pubShort = (id: string) => (publications.find((p) => p.id === id) as Publication).short;
 
@@ -94,7 +94,7 @@ const sb = publications.find((p) => p.id === 'sb2026') as Publication;
     <header data-reveal class="sec-head side"><div class="hd"><span class="num">{num('validation')}</span><h2 id="h-validation">Validation</h2></div></header>
     <ul class="checks body-r" data-reveal-group>
       {checks.map((c) => (
-        <li><p class="kick">{c.kick}</p><h3 class="h3">{c.title}</h3><p class="d">{c.text}</p>{c.papers && <p class="related">{c.label}: <Fragment set:html={c.papers.map((id) => `<a href="#p-${id}">${pubShort(id)}</a>`).join(' · ')} /></p>}</li>
+        <li><p class="kick">{c.kick}</p><h3 class="h3">{c.title}</h3><p class="d">{c.text}</p>{c.links?.map(([label, id]) => <p class="related">{label}: <a class="nw" href={`#p-${id}`}>{pubShort(id)}</a></p>)}</li>
       ))}
     </ul>
   </section>

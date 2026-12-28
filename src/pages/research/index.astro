@@ -8,11 +8,14 @@ import { themes, pubById } from '../../lib/data';
 
 const intro = 'Three themes, one aim: buildings whose data, controls and interfaces work together.';
 
-// Earlier work: every sentence restates the paper's abstract, the patent's abstract or the CV.
+// Earlier work: every sentence restates the paper's abstract, the patent's abstract or the CV. One piece of work per card,
+// so that a paper link never seems to belong to something else.
 const earlier = [
   { kick: '3D concrete printing', title: 'What a printer specification needs', text: 'My master\'s research: a technical specification framework for 3D concrete printers, from 139 papers, 98 printers and a Delphi survey with 22 experts.', label: 'Papers', papers: ['autcon2021', 'isarc2020', 'kjcem2020'] },
   { kick: 'Printer hardware', title: 'Printing while moving', text: 'Co-inventor of a construction 3D printer that keeps printing while its body moves, so that the size of the printer does not limit the size of the structure.', label: 'Patent', papers: ['kr102207535'] },
-  { kick: 'Construction data', title: 'Defects, sensors and site messages', text: 'A BERT-based multitask classifier for housing defect text, IoT services on real-time data from construction sites, and a co-authored study on managing sites with a text messenger.', label: 'Paper', papers: ['icccbe2020'] },
+  { kick: 'Site management', title: 'Daily tasks in a text messenger', text: 'A co-authored study on managing daily construction tasks with a popular text messenger, without installing another app.', label: 'Paper', papers: ['icccbe2020'] },
+  { kick: 'Housing defects', title: 'Text classification with BERT', text: 'A multitask classifier for housing defect text, developed at Yonsei University.' },
+  { kick: 'Smart construction', title: 'Services from site sensors', text: 'IoT services on real-time data from construction sites, designed at Saman Corporation for a national research project.' },
 ];
 ---
 <Base title="Research" description={intro}>
@@ -37,7 +40,7 @@ const earlier = [
       {earlier.map((c) => (
         <li>
           <p class="kick">{c.kick}</p><h3 class="h3">{c.title}</h3><p class="d">{c.text}</p>
-          <p class="related">{c.label}: <Fragment set:html={c.papers.map((id) => `<a href="${url('publications/')}#p-${id}">${pubById(id).short}</a>`).join(' · ')} /></p>
+          {c.papers && <p class="related">{c.label}: <Fragment set:html={c.papers.map((id) => `<a href="${url('publications/')}#p-${id}">${pubById(id).short}</a>`).join(' · ')} /></p>}
         </li>
       ))}
     </ul>
