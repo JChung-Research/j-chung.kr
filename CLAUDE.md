@@ -46,7 +46,7 @@ SITE_MODE=preview npx astro preview # serve the preview build at http://localhos
 Build modes are decided in one place, `astro.config.mjs` (`SITE_MODE`: production, preview or offline; any other
 value stops the build). In GitHub Actions the mode comes from the repository variable `SITE_MODE`
 (`gh variable get SITE_MODE -R JChung-Research/j-chung.kr`). Analytics: set the repository variable `GOATCOUNTER_CODE` (the `xxx` of `xxx.goatcounter.com`);
-unset means no analytics tag at all.
+unset means no analytics tag at all. See "Visitor statistics".
 
 Every internal link or asset must go through `url()` from `src/lib/site.ts` (base-aware). `npm run check`
 fails on a root-relative link that ignores the base.
@@ -195,6 +195,11 @@ this site that no page shows. Its name and the repository that holds the PDF are
 hourly job publishes again when the owner has replaced the PDF. If the repository cannot be read, the PDF that is online
 stays. To change the address: `gh secret set CV_LINK_NAME`, then run the deploy workflow. The link also works in the
 offline version, never in the preview.
+
+**Visitor statistics**: GoatCounter only, and the numbers are private. The owner decided against Google Analytics on 2026-12-31, because
+it needs a cookie notice and a privacy page. GoatCounter counts every page without cookies, and also the four CV redirects and
+the CV link (`src/lib/count-visit.mjs`: sent just before the redirect, and it must never stop it). For a local build that
+matches the live site, set `GOATCOUNTER_CODE` as in the repository variable.
 
 **Add a video** (`src/data/videos.yml`; it appears in the "Demo" section of its theme page, click to play):
 

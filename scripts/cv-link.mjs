@@ -14,6 +14,7 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFi
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { countVisit } from '../src/lib/count-visit.mjs';
 
 const SITE = 'https://j-chung.kr';
 const FILE = 'Jihoon-Chung-CV.pdf'; // the name people see when they save it
@@ -67,7 +68,7 @@ const page = (target) => `<!doctype html>
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="refresh" content="0; url=${target}">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <script>location.replace(${JSON.stringify(target)});</script>
+  <script>${countVisit((process.env.GOATCOUNTER_CODE || '').trim())}location.replace(${JSON.stringify(target)});</script>
   <style>
     body{margin:0;padding:48px 16px;background:#f3f4f1;color:#121417;font:400 17px/1.6 Georgia,"Times New Roman",serif}
     a{color:#2340c2}

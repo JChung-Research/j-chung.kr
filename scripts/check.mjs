@@ -8,12 +8,14 @@
 //   5. (not offline) the full-list pages behind the homepage highlights exist, are linked from the homepage and,
 //      in production, are in the sitemap;
 //   6. images in public/images/ follow the owner's rule of no high-resolution images: at most 1400 px on the long
-//      side (Instagram copies at most 640 px wide), with no EXIF, XMP or embedded location data.
+//      side (Instagram copies at most 640 px wide), with no EXIF, XMP or embedded location data;
+//   7. visitor statistics: the CV-printed redirects count the visit before they move on, and no page has Google Analytics
+//      (the owner's decision: GoatCounter only, so the site needs no cookie notice).
 // Exit code 1 on any failure.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE, SITE, IS_PREVIEW, IS_OFFLINE, SITE_MODE } from '../astro.config.mjs';
+import { BASE, SITE, IS_PREVIEW, IS_OFFLINE, SITE_MODE, GOATCOUNTER_CODE } from '../astro.config.mjs';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -235,6 +237,15 @@ for (const f of existsSync(IMG_DIR) ? walk(IMG_DIR).filter((f) => /\.(jpe?g|png|
   if (relPath.startsWith('images/instagram/') && (m.width ?? 0) > 640) fail(`${relPath}: Instagram copies must be at most 640 px wide (${m.width} px)`);
   if (long > 1400 && !IMG_EXCEPTIONS.has(relPath)) fail(`${relPath}: ${m.width}x${m.height} px; images must be at most 1400 px on the long side (no high-resolution images)`);
   if (m.exif || m.xmp) fail(`${relPath}: has embedded EXIF/XMP metadata; re-export it without metadata`);
+}
+
+// ---------- 7. visitor statistics ----------
+for (const page of htmlFiles) {
+  if (/googletagmanager\.com|google-analytics\.com/i.test(readFileSync(page, 'utf8'))) fail(`${rel(page)}: Google Analytics must not be on the site (it would need a cookie notice and a privacy page)`);
+}
+for (const path of GOATCOUNTER_CODE ? Object.keys(CV_REDIRECTS) : []) {
+  const file = join(DIST, path, 'index.html');
+  if (existsSync(file) && !/<script>try\{[^<]*goatcounter\.com\/count[^<]*\}catch\(x\)\{\}location\.replace\(/.test(readFileSync(file, 'utf8'))) fail(`CV redirect /${path}/: the visitor counter is missing or comes after the redirect`);
 }
 
 // ---------- report ----------

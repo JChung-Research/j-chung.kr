@@ -1,6 +1,7 @@
 ---
 // A small, self-contained redirect page: meta refresh, location.replace, canonical, and a visible link.
-import { url, absUrl, IS_PREVIEW } from '../lib/site';
+import { url, absUrl, IS_PREVIEW, GOATCOUNTER_CODE } from '../lib/site';
+import { countVisit } from '../lib/count-visit.mjs';
 
 interface Props {
   /** Full URL (external) or a path on this site ('' = home). */
@@ -12,7 +13,8 @@ interface Props {
 const { to, label, external = false } = Astro.props;
 const target = external ? to : url(to);
 const canonical = external ? to : absUrl(to);
-const script = `location.replace(${JSON.stringify(target)});`;
+// Links that leave the site are counted here; the others lead to a page of this site, which has the counter itself.
+const script = `${external ? countVisit(GOATCOUNTER_CODE) : ''}location.replace(${JSON.stringify(target)});`;
 ---
 <!doctype html>
 <html lang="en">
