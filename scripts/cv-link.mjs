@@ -6,7 +6,7 @@
 //                 only one with "CV" in its name
 //
 //   node scripts/cv-link.mjs add      after the build: put the PDF and a small redirect page into dist/
-//   node scripts/cv-link.mjs changed  hourly job: is the PDF newer than the one online? (output "changed")
+//   node scripts/cv-link.mjs changed  scheduled job: is the PDF newer than the one online? (output "changed")
 //
 // When the repository cannot be read, the PDF that is online now is used again, so the link keeps working.
 import { execFileSync } from 'node:child_process';

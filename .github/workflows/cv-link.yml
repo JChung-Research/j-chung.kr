@@ -1,11 +1,12 @@
 name: Update the CV link
 
-# Every hour: when the owner has replaced the CV PDF, publish the site again, so that the link shows the new version
-# (see scripts/cv-link.mjs). Without the secrets this does nothing.
+# Every 15 minutes: when the owner has replaced the CV PDF, publish the site again, so that the link shows the new version
+# (see scripts/cv-link.mjs). Without the secrets this does nothing. GitHub delays and skips many scheduled runs (an hourly
+# schedule ran only every 5 to 9 hours in December 2026), so never promise a time; to update at once, run it by hand.
 
 on:
   schedule:
-    - cron: '41 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
