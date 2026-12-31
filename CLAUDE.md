@@ -191,7 +191,7 @@ theme in file order; the homepage shows the `home: true` entries, at most three)
 
 **CV link** (`scripts/cv-link.mjs`, `.github/workflows/cv-link.yml`): the owner shares the full CV as a PDF through an address on
 this site that no page shows. Its name and the repository that holds the PDF are the Actions secrets `CV_LINK_NAME` and
-`CV_LINK_REPO`; do not write them in code, commits or issues. The deploy copies the PDF into the site after the checks; an
+`CV_LINK_REPO`; do not write them in code, commits or issues. The deploy copies the PDF into the site after the checks; a
 scheduled job (every 15 minutes, but GitHub skips many runs) publishes again when the owner has replaced the PDF; to update at
 once: `gh workflow run cv-link.yml --ref main -R JChung-Research/j-chung.kr`. If the repository cannot be read, the PDF that is online
 stays. To change the address: `gh secret set CV_LINK_NAME`, then run the deploy workflow. The link also works in the
